@@ -1,0 +1,46 @@
+# Tag vocabulary for the publications page.
+# Keys are the ids used in _data/publications.yml; order here = order in the filter bar.
+# tone: moss (climate topics) · clay (economics & policy) · slate (methods) · ochre (other fields) · sand (meta)
+
+climate-science:
+  label: Climate Science
+  tone: moss
+extremes:
+  label: Heat & Extremes
+  tone: moss
+geoengineering:
+  label: Geoengineering
+  tone: moss
+climate-econ:
+  label: Climate Economics
+  tone: clay
+climate-policy:
+  label: Climate Policy
+  tone: clay
+finance-risk:
+  label: Finance & Risk
+  tone: clay
+ai:
+  label: AI & Technology
+  tone: clay
+uncertainty:
+  label: Uncertainty & Learning
+  tone: slate
+statistics:
+  label: Statistics & Data
+  tone: slate
+optimization:
+  label: Optimization
+  tone: slate
+astrophysics:
+  label: Astrophysics
+  tone: ochre
+applied-math:
+  label: Applied Math
+  tone: ochre
+student-led:
+  label: Student-Led
+  tone: sand
+commentary:
+  label: Commentary
+  tone: sand

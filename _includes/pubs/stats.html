@@ -1,0 +1,107 @@
+{%- comment -%}
+  Stats window: counts, coauthors, lead-authored, active range, and a per-year
+  stacked bar strip. Values are rendered here and recomputed for the visible
+  set by js/pubs.js whenever a search or filter changes.
+{%- endcomment -%}
+{%- assign max_per_year = 1 -%}
+{%- for g in by_year -%}{%- if g.items.size > max_per_year -%}{%- assign max_per_year = g.items.size -%}{%- endif -%}{%- endfor -%}
+
+<section class="pubs-win pubs-stats" aria-labelledby="pubs-stats-title">
+  <div class="pubs-win__bar">
+    <span class="pubs-win__close" aria-hidden="true"></span>
+    <h2 class="pubs-win__title" id="pubs-stats-title">About These Publications</h2>
+    <span class="pubs-win__zoom" aria-hidden="true"></span>
+  </div>
+
+  <div class="pubs-win__body pubs-stats__body">
+    <div class="pubs-stats__figures">
+      <div class="stat stat--hero">
+        <span class="stat__value" data-stat="total">{{ pubs.size }}</span>
+        <span class="stat__label">Publications</span>
+      </div>
+
+      <ul class="stat-cats">
+        {%- for c in layout.categories %}
+        {%- assign n = pubs | where: "category", c.id | size %}
+        <li>
+          <a class="stat stat--cat cat-{{ c.id }}" href="#{{ c.anchor }}">
+            <span class="stat__value" data-stat="{{ c.id }}">{{ n }}</span>
+            <span class="stat__label"><span class="stat__swatch" aria-hidden="true"></span>{{ c.label }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+
+      <ul class="stat-meta">
+        <li class="stat">
+          <span class="stat__value" data-stat="coauthors">{{ coauthors.size }}</span>
+          <span class="stat__label">Coauthors</span>
+        </li>
+        <li class="stat">
+          <span class="stat__value" data-stat="lead">{{ lead_pubs.size }}</span>
+          <span class="stat__label">Lead-authored</span>
+        </li>
+        <li class="stat stat--range">
+          <span class="stat__value"><span data-stat="first">{{ first_year }}</span><span class="stat__arrow" aria-hidden="true">→</span><span class="sr-only"> to </span><span data-stat="last">{% if last_year == current_year %}present{% else %}{{ last_year }}{% endif %}</span></span>
+          <span class="stat__label">Active</span>
+        </li>
+      </ul>
+    </div>
+
+    <figure class="pubs-chart" style="--max: {{ max_per_year }}">
+      <figcaption class="pubs-chart__caption">Publications per year</figcaption>
+      <div class="pubs-chart__plot" role="img" aria-label="Publications per year from {{ first_year }} to {{ current_year }}, stacked by category. The same numbers are in the table below.">
+        {%- for y in (first_year..current_year) %}
+        {%- assign ys = y | append: "" %}
+        {%- assign g = by_year | where: "name", ys | first %}
+        {%- assign total = 0 %}{%- if g %}{%- assign total = g.items.size %}{%- endif %}
+        <div class="pubs-chart__col" data-year="{{ ys }}" tabindex="0">
+          <span class="pubs-chart__total" data-chart-total>{{ total }}</span>
+          <div class="pubs-chart__stack">
+            {%- for cid in layout.stack_order %}
+            {%- assign n = 0 %}{%- if g %}{%- assign n = g.items | where: "category", cid | size %}{%- endif %}
+            <span class="pubs-chart__seg cat-{{ cid }}{% if n == 0 %} is-empty{% endif %}" data-cat="{{ cid }}" style="--n: {{ n }}"></span>
+            {%- endfor %}
+          </div>
+          <span class="pubs-chart__year">&rsquo;{{ ys | slice: 2, 2 }}</span>
+          <span class="pubs-chart__tip" role="tooltip">
+            <b>{{ ys }}</b> · <span data-chart-tip-total>{{ total }}</span> total
+            {%- for c in layout.categories %}
+            {%- assign n = 0 %}{%- if g %}{%- assign n = g.items | where: "category", c.id | size %}{%- endif %}
+            <span class="pubs-chart__tip-row cat-{{ c.id }}"><span class="stat__swatch" aria-hidden="true"></span>{{ c.short }} <b data-chart-tip="{{ c.id }}">{{ n }}</b></span>
+            {%- endfor %}
+          </span>
+        </div>
+        {%- endfor %}
+      </div>
+      <ul class="pubs-chart__legend" aria-hidden="true">
+        {%- for c in layout.categories %}
+        <li class="cat-{{ c.id }}"><span class="stat__swatch"></span>{{ c.short }}</li>
+        {%- endfor %}
+      </ul>
+      <details class="pubs-chart__table">
+        <summary>Show as table</summary>
+        <table>
+          <thead>
+            <tr><th scope="col">Year</th>{% for c in layout.categories %}<th scope="col">{{ c.short }}</th>{% endfor %}<th scope="col">Total</th></tr>
+          </thead>
+          <tbody>
+            {%- for y in (first_year..current_year) reversed %}
+            {%- assign ys = y | append: "" %}
+            {%- assign g = by_year | where: "name", ys | first %}
+            {%- assign total = 0 %}{%- if g %}{%- assign total = g.items.size %}{%- endif %}
+            <tr data-year="{{ ys }}">
+              <th scope="row">{{ ys }}</th>
+              {%- for c in layout.categories %}
+              {%- assign n = 0 %}{%- if g %}{%- assign n = g.items | where: "category", c.id | size %}{%- endif %}
+              <td data-cell="{{ c.id }}">{{ n }}</td>
+              {%- endfor %}
+              <td data-cell="total">{{ total }}</td>
+            </tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+      </details>
+    </figure>
+  </div>
+</section>

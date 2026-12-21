@@ -1,0 +1,9 @@
+{%- comment -%} One author name. The first author stays "Last, Initials"; the rest flip to "Initials Last". {%- endcomment -%}
+{%- assign au = include.a -%}
+{%- if include.is_first -%}
+  {%- assign au_name = au -%}
+{%- else -%}
+  {%- assign au_parts = au | split: ", " -%}
+  {%- assign au_name = au_parts[1] | append: " " | append: au_parts[0] -%}
+{%- endif -%}
+<span class="pub__author{% if au == include.me %} is-me{% endif %}">{{ au_name }}{% if include.advisees contains au %}<sup class="pub__advisee" title="Student I advised">x</sup>{% endif %}</span>

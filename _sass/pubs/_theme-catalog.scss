@@ -1,0 +1,150 @@
+// =====================================================================
+// Theme: CATALOG (restrained). Minimal library-catalog layout:
+// no window chrome, serif headings, years in a left gutter. The only
+// retro accents are the VT323 numerals and the color-dot tags.
+// =====================================================================
+
+.pubs[data-theme="catalog"] {
+  --p-bg: #FBF7EE;
+  --p-surface: #FBF7EE;
+  --p-paper: #FFFFFF;
+  --p-cream: #F1E9D6;
+  --p-font-title: 'Source Serif 4', Georgia, serif;
+  --p-font-num: 'VT323', 'IBM Plex Mono', monospace;
+  --p-font-body: 'Source Serif 4', Georgia, serif;
+  --p-font-ui: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+
+  background-image: none;
+
+  .pubs__title { font-weight: 600; font-size: 46px; letter-spacing: -.015em; }
+
+  .pubs-win {
+    margin-bottom: 48px;
+    background: transparent;
+    border-top: 3px solid var(--p-ink);
+  }
+  .pubs-win__bar {
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 10px 0 0;
+  }
+  .pubs-win__title {
+    padding: 0;
+    font-family: var(--p-font-title);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.3;
+  }
+  .pubs-win__swatch { width: 11px; height: 11px; border-radius: 50%; }
+  .pubs-win__count { font-size: 28px; line-height: 1; }
+  .pubs-win__body { padding: 16px 0 0; }
+
+  // Stats: a calm row of big terminal numerals
+  .stat__value { font-size: 40px; }
+  .stat--hero .stat__value { font-size: 104px; line-height: .8; }
+  .stat__label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .stat-meta { border-top-style: dotted; }
+  .stat--range .stat__value { font-size: 40px; line-height: 1; }
+  .pubs-chart__total, .pubs-chart__year { font-size: 17px; }
+
+  // Toolbar: underline field, text chips
+  .pubs-toolbar .pubs-win__title { font-size: 18px; }
+  .pubs-search__field {
+    padding: 0 2px;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--p-ink);
+  }
+  .pubs-search__field:focus-within { outline: none; border-bottom-color: var(--p-focus); }
+  .tag {
+    padding: 3px 9px;
+    background: transparent;
+    border: 1px solid var(--p-rule);
+    border-radius: 999px;
+  }
+  .tag:hover { border-color: var(--p-ink-2); background: transparent; }
+  .tag__dot { border-radius: 50%; }
+  .tag[aria-pressed="true"] { border-color: var(--p-ink); background: var(--p-ink); }
+
+  // Entries: years in a left gutter
+  .pubs-year {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 0 24px;
+  }
+  .pubs-year + .pubs-year {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--p-rule);
+  }
+  .pubs-year__label {
+    align-self: start;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 16px;
+    padding-top: 10px;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--p-ink-2);
+
+    &::after { display: none; }
+  }
+  .pub { border-top-style: dotted; }
+
+  .pub-btn {
+    min-height: 0;
+    padding: 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--p-link);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid transparent;
+  }
+  a.pub-btn { color: var(--p-link); }
+  .pub-btn:hover, a.pub-btn:hover { color: var(--p-ink); background: none; border-bottom-color: var(--p-ink); }
+  .pub-btn__v { text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .pub-btn.is-muted { color: var(--p-ink-2); border: 0; }
+  .pub__actions { gap: 6px 18px; }
+
+  .badge { background: transparent; border-radius: 2px; }
+  .badge--lead { background: var(--p-ink); }
+
+  .pubs-chart__tip { box-shadow: 0 4px 14px rgba(46, 42, 36, .15); border-color: var(--p-rule); border-radius: 4px; }
+  .pubs-dialog { border-color: var(--p-rule); border-top: 3px solid var(--p-ink); }
+  .pubs-dialog__icon { border-radius: 50%; border: 0; }
+
+  @media only screen and (max-width: 560px) {
+    .pubs-year { grid-template-columns: minmax(0, 1fr); }
+    .pubs-year__label { position: static; padding-top: 6px; font-size: 26px; }
+    .stat--hero .stat__value { font-size: 80px; }
+  }
+}
+
+:root[dark] .pubs[data-theme="catalog"] {
+  --p-bg: #1E1A16;
+  --p-surface: #1E1A16;
+  --p-paper: #26211C;
+  --p-cream: #2E2822;
+  --p-ink: #EFE6D2;
+  --p-ink-2: #C2B59E;
+  --p-line: #9C8E76;
+  --p-shadow: #000000;
+  --p-rule: rgba(239, 230, 210, .16);
+  --p-link: #A7CC88;
+  --p-focus: #7FB0E0;
+  --p-highlight: rgba(196, 149, 42, .38);
+
+  --p-c-peer: #6F9E52;
+  --p-c-working: #5C92D6;
+  --p-c-policy: #C4952A;
+  --p-c-press: #B4573C;
+  --p-tone-moss: #6F9E52;
+  --p-tone-clay: #B4573C;
+  --p-tone-slate: #5C92D6;
+  --p-tone-ochre: #C4952A;
+  --p-tone-sand: #A8987A;
+  --p-ochre: #C4952A;
+}

@@ -1,0 +1,115 @@
+// =====================================================================
+// Theme: DESKTOP (bold). An early-90s desktop: dithered backdrop,
+// 1px windows with hard drop shadows, pinstriped title bars,
+// pixel-font chrome, and readable serif citations.
+// =====================================================================
+
+.pubs[data-theme="desktop"] {
+  --p-bg: #E4D9BF;
+  --p-surface: #FBF7EE;
+  --p-font-title: 'Pixelify Sans', 'IBM Plex Sans', sans-serif;
+  --p-font-num: 'DotGothic16', 'IBM Plex Mono', monospace;
+  --p-font-body: 'Source Serif 4', Georgia, serif;
+  --p-font-ui: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --p-dither: rgba(46, 42, 36, .14);
+
+  background-image: radial-gradient(var(--p-dither) 1px, transparent 1.3px);
+  background-size: 4px 4px;
+
+  // Title + intro sit on a "note" so the dither never sits behind text.
+  .pubs__head {
+    padding: 18px 22px 20px;
+    background: var(--p-surface);
+    border: 1px solid var(--p-line);
+    box-shadow: 3px 3px 0 var(--p-shadow);
+  }
+  .pubs__title { font-size: 40px; }
+
+  .pubs-win {
+    border: 1px solid var(--p-line);
+    box-shadow: 3px 3px 0 var(--p-shadow);
+  }
+  .pubs-win__bar {
+    padding: 5px 4px;
+    border-bottom: 1px solid var(--p-line);
+    background-color: var(--p-surface);
+    background-image: repeating-linear-gradient(to bottom, var(--p-line) 0, var(--p-line) 1px, transparent 1px, transparent 3px);
+    background-origin: content-box;
+    background-clip: content-box;
+  }
+  .pubs-win__title { background: var(--p-surface); }
+  .pubs-win__close,
+  .pubs-win__zoom {
+    position: absolute;
+    top: 50%;
+    display: block;
+    width: 13px;
+    height: 13px;
+    margin-top: -7px;
+    background: var(--p-surface);
+    border: 1px solid var(--p-line);
+    box-shadow: 0 0 0 2px var(--p-surface);
+  }
+  .pubs-win__close { left: 12px; }
+  .pubs-win__zoom { right: 12px; }
+  .pubs-win__zoom::after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    width: 7px;
+    height: 7px;
+    border-right: 1px solid var(--p-line);
+    border-bottom: 1px solid var(--p-line);
+  }
+
+  .pubs-search__field { box-shadow: inset 1px 1px 0 rgba(46, 42, 36, .3); }
+
+  .tag { border-radius: 4px; }
+  .pub-btn { border-radius: 6px; }
+  .pub-btn--doi { border-radius: 6px; }
+  .badge { border-radius: 3px; }
+
+  // Classic "default button": thick ring around the primary action.
+  .pub-btn--default {
+    border-radius: 7px;
+    box-shadow: 0 0 0 2px var(--p-surface), 0 0 0 5px var(--p-line);
+    margin: 4px;
+  }
+
+  .pubs-dialog { box-shadow: 3px 3px 0 var(--p-shadow); }
+  .pubs-dialog__icon { border-radius: 4px; }
+
+  .pubs-year__label { font-size: 19px; }
+  .pubs-chart__tip { border-radius: 0; }
+}
+
+// ---- Dark: "after hours" walnut desk
+:root[dark] .pubs[data-theme="desktop"] {
+  --p-bg: #1A1612;
+  --p-surface: #2A241E;
+  --p-paper: #211C17;
+  --p-cream: #3A3229;
+  --p-ink: #EFE6D2;
+  --p-ink-2: #C2B59E;
+  --p-line: #9C8E76;
+  --p-shadow: #000000;
+  --p-rule: rgba(239, 230, 210, .14);
+  --p-link: #A7CC88;
+  --p-focus: #7FB0E0;
+  --p-highlight: rgba(196, 149, 42, .38);
+  --p-dither: rgba(239, 230, 210, .07);
+
+  --p-c-peer: #6F9E52;
+  --p-c-working: #5C92D6;
+  --p-c-policy: #C4952A;
+  --p-c-press: #B4573C;
+  --p-tone-moss: #6F9E52;
+  --p-tone-clay: #B4573C;
+  --p-tone-slate: #5C92D6;
+  --p-tone-ochre: #C4952A;
+  --p-tone-sand: #A8987A;
+  --p-ochre: #C4952A;
+
+  .pubs-search__field { box-shadow: inset 1px 1px 0 rgba(0, 0, 0, .5); }
+}

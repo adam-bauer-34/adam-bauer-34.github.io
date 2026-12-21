@@ -1,0 +1,128 @@
+{%- comment -%}
+  One publication. Data attributes feed the search/filter/stats logic in js/pubs.js.
+  Usage: {% include pubs/entry.html p=p me=me %}
+{%- endcomment -%}
+{%- assign p = include.p -%}
+{%- assign me = include.me -%}
+{%- assign year = p.date | date: "%Y" -%}
+{%- assign is_lead = false -%}{%- if p.authors.first == me -%}{%- assign is_lead = true -%}{%- endif -%}
+{%- assign advisees = p.advisees | default: "" -%}
+{%- assign n_auth = p.authors.size -%}
+{%- assign my_pos = 0 -%}
+{%- for a in p.authors -%}{%- if a == me -%}{%- assign my_pos = forloop.index -%}{%- endif -%}{%- endfor -%}
+
+{%- if p.doi and p.doi != "" -%}
+  {%- assign title_url = "https://doi.org/" | append: p.doi -%}
+{%- elsif p.links and p.links.size > 0 -%}
+  {%- assign title_url = p.links.first.url -%}
+{%- else -%}
+  {%- assign title_url = nil -%}
+{%- endif -%}
+
+{%- capture search -%}
+{{ p.title }} {{ p.authors | join: " " }} {{ p.venue }} {{ p.cite }} {{ p.status }} {{ p.badge }} {{ year }} {{ p.doi }}
+{%- for t in p.tags %} {{ site.data.pub_tags[t].label }}{% endfor -%}
+{%- for v in p.past_versions %} {{ v.label }}{% endfor -%}
+{%- for pr in p.press %} {{ pr.outlet }}{% endfor -%}
+{%- endcapture -%}
+
+<li class="pub{% if is_lead %} is-lead{% endif %}" id="pub-{{ p.id }}"
+    data-cat="{{ p.category }}"
+    data-year="{{ year }}"
+    data-lead="{% if is_lead %}1{% else %}0{% endif %}"
+    data-tags="{{ p.tags | join: ' ' }}"
+    data-authors="{{ p.authors | join: '|' | escape }}"
+    data-search="{{ search | normalize_whitespace | downcase | escape }}">
+
+  <div class="pub__head">
+    <h4 class="pub__title">
+      {%- if title_url %}<a href="{{ title_url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif -%}
+    </h4>
+    <span class="pub__badges">
+      {%- if is_lead %}<span class="badge badge--lead" title="Lead author">Lead</span>{% endif -%}
+      {%- if p.badge %}<span class="badge badge--status">{{ p.badge }}</span>{% endif -%}
+    </span>
+  </div>
+
+  <div class="pub__authors">
+    {%- if n_auth > 8 -%}
+      {%- for a in p.authors limit: 3 -%}
+        {% include pubs/author.html a=a is_first=forloop.first me=me advisees=advisees %}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+      {%- if my_pos > 3 -%}, …, {% include pubs/author.html a=me me=me %}{% endif -%}
+      <span class="pub__etal">, et al.</span>
+      <details class="pub-disc pub-disc--authors">
+        <summary>All {{ n_auth }} authors{% if my_pos > 0 %} <span class="pub-disc__n">(I'm #{{ my_pos }})</span>{% endif %}</summary>
+        <span class="pub__authors-all">
+          {%- for a in p.authors -%}
+            {% include pubs/author.html a=a is_first=forloop.first me=me advisees=advisees %}{% unless forloop.last %}, {% endunless %}
+          {%- endfor -%}
+        </span>
+      </details>
+    {%- else -%}
+      {%- for a in p.authors -%}
+        {% include pubs/author.html a=a is_first=forloop.first me=me advisees=advisees %}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+
+  <p class="pub__venue">
+    {%- if p.status %}{{ p.status }} {% endif -%}
+    <cite>{{ p.venue }}</cite>
+    {%- if p.cite %}, {{ p.cite }}{% endif -%}
+    , <span class="pub__year">{{ year }}</span>
+  </p>
+
+  <div class="pub__actions">
+    {%- if p.doi and p.doi != "" %}
+    <a class="pub-btn pub-btn--doi" href="https://doi.org/{{ p.doi }}"><span class="pub-btn__k">DOI</span><span class="pub-btn__v">{{ p.doi }}</span></a>
+    {%- elsif p.category == "working" or p.category == "peer" %}
+    <span class="pub-btn pub-btn--doi is-muted" title="A DOI will be added once the paper is published"><span class="pub-btn__k">DOI</span><span class="pub-btn__v">not yet</span></span>
+    {%- endif %}
+    {%- for l in p.links %}
+    <a class="pub-btn" href="{{ l.url }}">{{ l.label }}{% if l.url contains "://" %} <span class="pub-btn__ext" aria-hidden="true">↗</span>{% endif %}</a>
+    {%- endfor %}
+    {%- if p.project %}
+      {%- assign proj = site.projects | where_exp: "d", "d.path contains p.project" | first %}
+      {%- if proj %}<a class="pub-btn pub-btn--quiet" href="{{ proj.url | relative_url }}">Project</a>{% endif %}
+    {%- endif %}
+    {%- if p.blog %}
+      {%- assign post = site.posts | where_exp: "d", "d.path contains p.blog" | first %}
+      {%- if post %}<a class="pub-btn pub-btn--quiet" href="{{ post.url | relative_url }}">Blog post</a>{% endif %}
+    {%- endif %}
+  </div>
+
+  {%- if p.past_versions.size > 0 or p.press.size > 0 %}
+  <div class="pub__more">
+    {%- if p.past_versions.size > 0 %}
+    <details class="pub-disc">
+      <summary>Past versions <span class="pub-disc__n">({{ p.past_versions.size }})</span></summary>
+      <ul class="pub-disc__list">
+        {%- for v in p.past_versions %}
+        <li>{% if v.url and v.url != "" %}<a href="{{ v.url }}">{{ v.label }}</a>{% else %}{{ v.label }}{% endif %}{% if v.date %}<span class="pub-disc__date">, {{ v.date }}</span>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </details>
+    {%- endif %}
+    {%- if p.press.size > 0 %}
+    <details class="pub-disc">
+      <summary>In the press <span class="pub-disc__n">({{ p.press.size }})</span></summary>
+      <ul class="pub-disc__list">
+        {%- for pr in p.press %}
+        <li><a href="{{ pr.url }}">{{ pr.outlet }}</a></li>
+        {%- endfor %}
+      </ul>
+    </details>
+    {%- endif %}
+  </div>
+  {%- endif %}
+
+  {%- if p.tags.size > 0 %}
+  <ul class="pub__tags" aria-label="Tags">
+    {%- for t in p.tags %}
+    {%- assign tg = site.data.pub_tags[t] %}
+    <li><button type="button" class="tag tag--sm tone-{{ tg.tone }}" data-tag="{{ t }}" aria-pressed="false"><span class="tag__dot" aria-hidden="true"></span>{{ tg.label | default: t }}</button></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</li>

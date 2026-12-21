@@ -1,0 +1,154 @@
+// =====================================================================
+// Theme: PLATINUM (medium). Late-90s beige-gray: beveled windows,
+// ridged title bars, gradient buttons, pill chips, IBM Plex type.
+// =====================================================================
+
+.pubs[data-theme="platinum"] {
+  --p-bg: #D9D3C6;
+  --p-surface: #ECE7DC;
+  --p-paper: #FAF7F1;
+  --p-cream: #E4DED2;
+  --p-line: #6E665A;
+  --p-shadow: rgba(46, 42, 36, .22);
+  --p-ink-2: #564E43;
+  --p-link: #2F6A9E;
+  --p-bevel-hi: #FFFFFF;
+  --p-bevel-lo: #ADA596;
+  --p-btn-top: #FFFFFF;
+  --p-btn-bot: #E0D9CC;
+  --p-font-title: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --p-font-num: 'IBM Plex Mono', Menlo, monospace;
+  --p-font-body: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --p-font-ui: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+
+  background-image: linear-gradient(rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 320px);
+
+  .pubs__title { font-weight: 700; font-size: 40px; letter-spacing: -.015em; }
+
+  .pubs-win {
+    padding: 3px;
+    border: 1px solid var(--p-line);
+    border-radius: 7px;
+    box-shadow: inset 1px 1px 0 var(--p-bevel-hi), inset -1px -1px 0 var(--p-bevel-lo), 0 2px 0 var(--p-shadow), 0 8px 18px rgba(46, 42, 36, .10);
+  }
+  .pubs-win__bar {
+    min-height: 22px;
+    padding: 4px 30px;
+    background-image: repeating-linear-gradient(to bottom, var(--p-bevel-hi) 0, var(--p-bevel-hi) 1px, var(--p-bevel-lo) 1px, var(--p-bevel-lo) 2px, transparent 2px, transparent 4px);
+    background-origin: content-box;
+    background-clip: content-box;
+  }
+  .pubs-win__title {
+    background: var(--p-surface);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: .02em;
+  }
+  .pubs-win__count { font-size: 12px; }
+  .pubs-win__close,
+  .pubs-win__zoom {
+    position: absolute;
+    top: 50%;
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    border: 1px solid var(--p-line);
+    border-radius: 2px;
+    background: linear-gradient(var(--p-btn-top), var(--p-bevel-lo));
+    box-shadow: 0 0 0 3px var(--p-surface);
+  }
+  .pubs-win__close { left: 10px; }
+  .pubs-win__zoom { right: 10px; }
+  .pubs-win__body {
+    margin-top: 3px;
+    background: var(--p-paper);
+    border: 1px solid var(--p-bevel-lo);
+    border-top-color: var(--p-line);
+    border-radius: 0 0 4px 4px;
+  }
+
+  .stat__value { font-weight: 600; letter-spacing: -.02em; }
+  .stat--hero .stat__value { font-size: 64px; }
+
+  .pubs-search__field {
+    background: #FFFFFF;
+    border-radius: 4px;
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .18);
+  }
+
+  .pub-btn,
+  .tag {
+    background: linear-gradient(var(--p-btn-top), var(--p-btn-bot));
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .06), 0 1px 0 rgba(255, 255, 255, .6);
+  }
+  .pub-btn { border-radius: 5px; }
+  .pub-btn:hover, a.pub-btn:hover {
+    color: #FFFFFF;
+    background: linear-gradient(#3F7CB0, #2F6A9E);
+    border-color: #24557F;
+  }
+  .pub-btn.is-muted, .pub-btn.is-muted:hover { background: transparent; box-shadow: none; color: var(--p-ink-2); border-color: var(--p-ink-2); }
+  .tag { border-radius: 999px; border-color: #8E8679; }
+  .tag:hover { background: linear-gradient(#FFFFFF, #D6E2EC); }
+  .tag__dot { border-radius: 50%; }
+  .tag[aria-pressed="true"] {
+    color: #FFFFFF;
+    background: linear-gradient(#3F7CB0, #2F6A9E);
+    border-color: #24557F;
+  }
+  .tag[aria-pressed="true"] .tag__dot { box-shadow: 0 0 0 1.5px #FFFFFF; }
+
+  .badge { border-radius: 3px; border-color: var(--p-line); }
+  .badge--lead { color: #FFFFFF; background: #2F5A3A; border-color: #2F5A3A; }
+
+  .pub__title { font-family: var(--p-font-body); font-size: 17px; font-weight: 600; letter-spacing: -.005em; }
+  .pub__authors, .pub__venue { font-size: 14.5px; }
+  .pubs-year__label {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: .04em;
+
+    &::after { border-top-style: solid; border-top-color: var(--p-bevel-lo); }
+  }
+
+  .pubs-chart__tip { border-radius: 5px; box-shadow: 0 4px 12px rgba(46, 42, 36, .2); }
+  .pubs-dialog { border-radius: 7px; box-shadow: inset 1px 1px 0 var(--p-bevel-hi), 0 8px 20px rgba(46, 42, 36, .2); }
+  .pubs-dialog__icon { border-radius: 50%; border-color: var(--p-line); }
+  .pub-btn--default { box-shadow: 0 0 0 2px var(--p-paper), 0 0 0 4px var(--p-line); margin: 3px; }
+}
+
+:root[dark] .pubs[data-theme="platinum"] {
+  --p-bg: #23201C;
+  --p-surface: #353029;
+  --p-paper: #2A2622;
+  --p-cream: #3E382F;
+  --p-ink: #EFE9DE;
+  --p-ink-2: #C4BBAA;
+  --p-line: #857C6D;
+  --p-shadow: rgba(0, 0, 0, .5);
+  --p-rule: rgba(239, 233, 222, .14);
+  --p-link: #86B4E2;
+  --p-focus: #86B4E2;
+  --p-highlight: rgba(196, 149, 42, .38);
+  --p-bevel-hi: rgba(255, 255, 255, .10);
+  --p-bevel-lo: rgba(0, 0, 0, .45);
+  --p-btn-top: #48423A;
+  --p-btn-bot: #39342D;
+
+  --p-c-peer: #6F9E52;
+  --p-c-working: #5C92D6;
+  --p-c-policy: #C4952A;
+  --p-c-press: #B4573C;
+  --p-tone-moss: #6F9E52;
+  --p-tone-clay: #B4573C;
+  --p-tone-slate: #5C92D6;
+  --p-tone-ochre: #C4952A;
+  --p-tone-sand: #A8987A;
+  --p-ochre: #C4952A;
+
+  background-image: none;
+
+  .pubs-search__field { background: #1F1C19; }
+  .tag:hover { background: linear-gradient(#4D4740, #3B4652); }
+}
