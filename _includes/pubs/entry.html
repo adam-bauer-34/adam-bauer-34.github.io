@@ -84,7 +84,7 @@
     {%- endfor %}
     {%- if p.project %}
       {%- assign proj = site.projects | where_exp: "d", "d.path contains p.project" | first %}
-      {%- if proj %}<a class="pub-btn pub-btn--quiet" href="{{ proj.url | relative_url }}">Project</a>{% endif %}
+      {%- if proj %}<a class="pub-btn pub-btn--quiet" href="{{ proj.url | relative_url }}">Project Page</a>{% endif %}
     {%- endif %}
     {%- if p.blog %}
       {%- assign post = site.posts | where_exp: "d", "d.path contains p.blog" | first %}
@@ -106,7 +106,7 @@
     {%- endif %}
     {%- if p.press.size > 0 %}
     <details class="pub-disc">
-      <summary>In the press <span class="pub-disc__n">({{ p.press.size }})</span></summary>
+      <summary>Press Coverage <span class="pub-disc__n">({{ p.press.size }})</span></summary>
       <ul class="pub-disc__list">
         {%- for pr in p.press %}
         <li><a href="{{ pr.url }}">{{ pr.outlet }}</a></li>

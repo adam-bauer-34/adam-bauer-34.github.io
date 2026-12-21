@@ -50,7 +50,7 @@
 
     <figure class="pubs-chart" style="--max: {{ max_per_year }}">
       <figcaption class="pubs-chart__caption">Publications per year</figcaption>
-      <div class="pubs-chart__plot" role="img" aria-label="Publications per year from {{ first_year }} to {{ current_year }}, stacked by category. The same numbers are in the table below.">
+      <div class="pubs-chart__plot" role="img" aria-label="Publications per year from {{ first_year }} to {{ current_year }}, stacked by category. Hover or focus a year for its breakdown.">
         {%- for y in (first_year..current_year) %}
         {%- assign ys = y | append: "" %}
         {%- assign g = by_year | where: "name", ys | first %}
@@ -79,29 +79,6 @@
         <li class="cat-{{ c.id }}"><span class="stat__swatch"></span>{{ c.short }}</li>
         {%- endfor %}
       </ul>
-      <details class="pubs-chart__table">
-        <summary>Show as table</summary>
-        <table>
-          <thead>
-            <tr><th scope="col">Year</th>{% for c in layout.categories %}<th scope="col">{{ c.short }}</th>{% endfor %}<th scope="col">Total</th></tr>
-          </thead>
-          <tbody>
-            {%- for y in (first_year..current_year) reversed %}
-            {%- assign ys = y | append: "" %}
-            {%- assign g = by_year | where: "name", ys | first %}
-            {%- assign total = 0 %}{%- if g %}{%- assign total = g.items.size %}{%- endif %}
-            <tr data-year="{{ ys }}">
-              <th scope="row">{{ ys }}</th>
-              {%- for c in layout.categories %}
-              {%- assign n = 0 %}{%- if g %}{%- assign n = g.items | where: "category", c.id | size %}{%- endif %}
-              <td data-cell="{{ c.id }}">{{ n }}</td>
-              {%- endfor %}
-              <td data-cell="total">{{ total }}</td>
-            </tr>
-            {%- endfor %}
-          </tbody>
-        </table>
-      </details>
     </figure>
   </div>
 </section>

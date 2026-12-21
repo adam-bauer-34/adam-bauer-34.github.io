@@ -163,13 +163,6 @@
       });
       col.classList.toggle('is-zero', y.total === 0);
     });
-
-    $$('.pubs-chart__table tbody tr').forEach(function (tr) {
-      var y = perYear[tr.getAttribute('data-year')] || { total: 0 };
-      $$('[data-cell]', tr).forEach(function (td) {
-        td.textContent = y[td.getAttribute('data-cell')] || 0;
-      });
-    });
   }
 
   /* ---------------- Controls ---------------- */

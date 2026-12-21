@@ -29,7 +29,7 @@
   title: "Changes in Global and Regional Extreme Temperatures Over Land: An Extreme Value Theory Perspective"
   authors: ["Bauer, A. M.", "Sapkota, V.", "Baxter, I.", "Shaw, T. A.", "Cael, B. B."]
   category: working
-  date: 2026-02-01 # TODO confirm submission month
+  date: 2026-05-01
   status: "Submitted to"
   badge: "Submitted"
   venue: "Geophysical Research Letters"
@@ -38,20 +38,6 @@
     - {label: "PDF", url: "/files/papers/gev-heat-waves/BS2C_Manuscript.pdf"}
   project: 2025-09-01-gev-heat-waves
   tags: [climate-science, extremes, statistics]
-
-- id: sai-inequality
-  title: "Inferring Stratospheric Aerosol Injection Climate Response Inequality"
-  authors: ["Bauer, A. M.", "Cael, B. B.", "Keith, D. W."]
-  category: working
-  date: 2026-01-01 # TODO confirm submission month
-  status: "Submitted to"
-  badge: "Submitted"
-  venue: "Environmental Research Letters"
-  doi: ""
-  links:
-    - {label: "PDF", url: "/files/papers/sai-learning/BCK_InferringSAIInequality_Submitted.pdf"}
-  project: 2025-08-1-sai-learning
-  tags: [geoengineering, climate-science, uncertainty]
 
 - id: ecs-learning
   title: "Learning Climate Sensitivity from Future Observations, Fast and Slow"
@@ -62,7 +48,7 @@
   badge: "R&R"
   venue: "Journal of Climate"
   cite: "arXiv:2507.15767"
-  doi: "10.48550/arXiv.2507.15767" # TODO confirm (arXiv's DataCite DOI)
+  doi: "10.48550/arXiv.2507.15767"
   links:
     - {label: "arXiv", url: "https://arxiv.org/abs/2507.15767"}
   project: 2024-03-01-4dvar
@@ -71,6 +57,20 @@
     - {label: "arXiv:2507.15767v1", url: "https://arxiv.org/abs/2507.15767v1", date: 2025}
 
 # ======================== PEER-REVIEWED RESEARCH ===========================
+
+- id: sai-inequality
+  title: "Inferring Stratospheric Aerosol Injection Climate Response Inequality"
+  authors: ["Bauer, A. M.", "Cael, B. B.", "Keith, D. W."]
+  category: peer
+  date: 2026-12-21 # accepted
+  badge: "Accepted"
+  venue: "Environmental Research Letters"
+  cite: "in press"
+  doi: "" # add once published
+  links:
+    - {label: "PDF", url: "/files/papers/sai-learning/BCK_InferringSAIInequality_Submitted.pdf"}
+  project: 2025-08-1-sai-learning
+  tags: [geoengineering, climate-science, uncertainty]
 
 - id: soil-moisture-extremes
   title: "An Analytical Model for the Influence of Soil Moisture on Temperature Extremes in the Midlatitudes"
@@ -81,7 +81,7 @@
   cite: "38(24), 7395–7413"
   doi: "10.1175/JCLI-D-24-0624.1"
   project: 2022-12-19-heat-waves
-  tags: [climate-science, extremes]
+  tags: [climate-science, extremes, statistics]
   past_versions:
     - {label: "EarthArXiv preprint", url: "https://eartharxiv.org/repository/view/5009/"}
 
@@ -98,7 +98,7 @@
   project: 2024-04-01-political-econ
   tags: [climate-econ, climate-policy, optimization]
   past_versions:
-    - {label: "World Bank Policy Research Working Paper No. 10971", url: ""}
+    - {label: "World Bank Policy Research Working Paper No. 10971", url: "https://openknowledge.worldbank.org/handle/10986/42432"}
 
 - id: decarb-uncertain-climate
   title: "Decarbonization Investment Strategies in an Uncertain Climate"
@@ -113,7 +113,7 @@
   project: 2023-08-01-investment-with-uncertainty
   tags: [climate-econ, uncertainty, optimization]
   past_versions:
-    - {label: "World Bank Policy Research Working Paper No. 10743", url: ""}
+    - {label: "World Bank Policy Research Working Paper No. 10743", url: "https://openknowledge.worldbank.org/handle/10986/41323"}
 
 - id: hot-models
   title: "To What Extent Does Discounting 'Hot' Climate Models Improve the Predictive Skill of Climate Model Ensembles?"
@@ -143,8 +143,8 @@
   blog: 2023-12-14-cap6-highlight
   tags: [climate-econ, finance-risk, uncertainty]
   past_versions:
-    - {label: "CESifo Working Paper No. 10278", url: ""}
-    - {label: "Columbia CEEP Working Paper No. 23", url: ""}
+    - {label: "CESifo Working Paper No. 10278", url: "https://www.ifo.de/en/cesifo/publications/2023/working-paper/carbon-dioxide-risky-asset"}
+    - {label: "Columbia CEEP Working Paper No. 23", url: "https://ceep.columbia.edu/sites/ceep.columbia.edu/files/content/papers/n23.pdf"}
   press:
     - {outlet: "Yale Climate Connections", url: "https://yaleclimateconnections.org/2023/04/drastic-climate-action-is-the-best-course-for-economic-growth-new-study-finds/"}
     - {outlet: "Jerusalem Post", url: "https://www.jpost.com/environment-and-climate-change/article-739316"}
