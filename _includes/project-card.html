@@ -1,0 +1,20 @@
+{%- comment -%} Project card. Expects `project` in scope. {%- endcomment -%}
+<li class="card">
+  {%- if project.image %}
+  <a class="card__media" href="{{ project.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img class="lazy" data-src="{{ project.image | relative_url }}" alt="">
+  </a>
+  {%- endif %}
+  <div class="card__body">
+    <span class="card__kicker">{{ project.date | date: "%Y" }}</span>
+    <h3 class="card__title"><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+    {%- if project.subtitle %}
+    {%- assign subs = project.subtitle | split: "|" %}
+    <ul class="chips" aria-label="Topics">
+      {%- for s in subs %}
+      <li class="chip">{{ s | strip }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</li>

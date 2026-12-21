@@ -1,0 +1,33 @@
+{%- comment -%}
+  One publication as a compact row (home page, project pages).
+  Usage: {% include paper-row.html pub=pub %}
+{%- endcomment -%}
+{%- assign pr = include.pub -%}
+{%- assign pr_href = "" -%}
+{%- if pr.doi and pr.doi != "" -%}
+  {%- assign pr_href = "https://doi.org/" | append: pr.doi -%}
+{%- elsif pr.links and pr.links.size > 0 -%}
+  {%- assign pr_href = pr.links[0].url | relative_url -%}
+{%- endif -%}
+{%- case pr.category -%}
+  {%- when "working" -%}{%- assign pr_cat = "Working paper" -%}
+  {%- when "peer" -%}{%- assign pr_cat = "Peer-reviewed" -%}
+  {%- when "policy" -%}{%- assign pr_cat = "Policy" -%}
+  {%- else -%}{%- assign pr_cat = "Popular press" -%}
+{%- endcase -%}
+<li class="paper">
+  <span class="paper__year">{{ pr.date | date: "%Y" }}</span>
+  <div>
+    {%- if pr_href != "" %}
+    <a class="paper__title" href="{{ pr_href }}"{% if pr_href contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ pr.title }}</a>
+    {%- else %}
+    <span class="paper__title">{{ pr.title }}</span>
+    {%- endif %}
+    <div class="paper__meta">
+      <span class="cat-{{ pr.category }}"><span class="win__swatch" style="display:inline-block;margin-right:5px;vertical-align:-1px" aria-hidden="true"></span>{{ pr_cat }}</span>
+      <span aria-hidden="true">·</span>
+      <span>{% if pr.status %}{{ pr.status }} {% endif %}<cite>{{ pr.venue }}</cite>{% if pr.cite and pr.cite != "" and pr.status == nil %}, {{ pr.cite }}{% endif %}</span>
+      {%- if pr.badge %} <span class="badge">{{ pr.badge }}</span>{% endif %}
+    </div>
+  </div>
+</li>

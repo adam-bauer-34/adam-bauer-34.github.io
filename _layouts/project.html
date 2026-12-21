@@ -1,42 +1,65 @@
 ---
 layout: default
 ---
+{%- assign proj_slug = page.path | split: "/" | last | split: "." | first -%}
+{%- assign proj_pubs = site.data.publications | where: "project", proj_slug | sort: "date" | reverse -%}
+{%- assign doc_file = page.title | slugify | truncate: 40, "" | append: ".txt" -%}
+<div class="wrap wrap--doc">
+  <article class="win win--doc">
+    {% include winbar.html title=doc_file tag="div" %}
+    <div class="win__body">
 
-<div class="container">
+      <header class="doc-head">
+        {%- if page.subtitle %}
+        {%- assign subs = page.subtitle | split: "|" %}
+        <ul class="chips" aria-label="Topics">
+          {%- for s in subs %}
+          <li class="chip">{{ s | strip }}</li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        <h1 class="doc-title">{{ page.title }}</h1>
+      </header>
 
-  <div class="page-head">
-    <h1 class="page-title">{{ page.title }}</h1>
-    {% if page.subtitle %}
-      <p class="project-subtitle">{{ page.subtitle }}</p>
-    {% endif %}
-  </div>
+      {%- if page.image %}
+      <figure class="frame doc-figure">
+        <img class="lazy" data-src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+      </figure>
+      {%- endif %}
 
-  {% if page.image %}
-  <div class="row">
-    <div class="col col-12">
-      <div class="page-image animate">
-        <img class="lazy" data-src="{{site.baseurl}}{{page.image}}" alt="{{page.title}}">
+      <div class="project-content prose">
+        {{ content }}
       </div>
+
+      {%- if proj_pubs.size > 0 %}
+      <aside class="panel related-pubs" aria-labelledby="related-pubs-title">
+        <h2 class="rule-head" id="related-pubs-title">Related publications</h2>
+        <ul class="paper-list">
+          {%- for pub in proj_pubs %}
+            {% include paper-row.html pub=pub %}
+          {%- endfor %}
+        </ul>
+        <div class="win-more"><a class="btn btn--sm" href="{{ '/pubs/' | relative_url }}">All publications &rarr;</a></div>
+      </aside>
+      {%- endif %}
+
     </div>
-  </div>
-  {% endif %}
+  </article>
 
-  <div class="project-content animate">
-    {{ content }}
-  </div>
-
-  {% if page.previous.url %}
-  <div class="project__nav animate">
-    <a class="project__prev" href="{{page.previous.url}}">
-      <div class="project__box">
-        <span class="project__nav-info">Next Project <i class="ion ion-md-arrow-round-forward arrow-right"></i></span>
-        <h2 class="project__nav-title">{{page.previous.title}}</h2>
-      </div>
-    </a>
-    <a class="project__nav-image" href="{{page.previous.url}}">
-      <img class="lazy" data-src="{{page.previous.image}}" alt="{{page.previous.title}}">
-    </a>
-  </div>
-  {% endif %}
-
+  {%- if page.previous.url %}
+  <section class="win" aria-label="Next project">
+    {% include winbar.html title="Next project" tag="div" %}
+    <div class="win__body">
+      <a class="next-proj" href="{{ page.previous.url | relative_url }}">
+        {%- if page.previous.image %}
+        <span class="frame"><img class="lazy" data-src="{{ page.previous.image | relative_url }}" alt=""></span>
+        {%- endif %}
+        <span>
+          <span class="next-proj__label">Next project &rarr;</span>
+          <span class="next-proj__title" style="display:block">{{ page.previous.title }}</span>
+        </span>
+      </a>
+    </div>
+  </section>
+  {%- endif %}
 </div>

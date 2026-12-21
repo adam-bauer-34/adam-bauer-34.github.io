@@ -3,30 +3,27 @@ layout: default
 title: My "blog"
 description: Unsolicited commentary on a variety of topics, ranging from my old application materials (emulate at your own risk) to book reviews, and I'm sure much more randomness in the future.
 ---
+<div class="wrap">
+  <header class="page-note">
+    <h1 class="page-title">{{ page.title | default: site.data.settings.blog__settings.blog__title }}</h1>
+    <p class="page-lede">{{ page.description | default: site.data.settings.blog__settings.blog__description }}</p>
+  </header>
 
-<div class="container">
-  <div class="row">
-    <div class="col col-8 push-2 col-t-12 push-t-0">
-      <div class="page-head">
-        <h1 class="page-title">{% if page.title %}{{ page.title }}{% else %}{{ site.data.settings.blog__settings.blog__title }}{% endif %}</h1>
-        {% if page.description %}
-          <p class="page-description">{{ page.description }}</p>
-        {% else site.data.settings.blog__settings.blog__description %}
-          <p class="page-description">{{ site.data.settings.blog__settings.blog__description }}</p>
-        {% endif %}
-      </div>
+  <section class="win" aria-labelledby="posts-title">
+    {%- if paginator.total_pages > 1 %}
+      {%- capture posts_title %}Posts &middot; page {{ paginator.page }} of {{ paginator.total_pages }}{% endcapture %}
+    {%- else %}
+      {%- assign posts_title = "Posts" %}
+    {%- endif %}
+    {% include winbar.html title=posts_title id="posts-title" %}
+    <div class="win__body">
+      <ul class="card-grid">
+        {%- for post in paginator.posts %}
+          {% include article.html %}
+        {%- endfor %}
+      </ul>
     </div>
-  </div>
-</div>
+  </section>
 
-<div class="container animate">
-  <div class="row">
-    {% if site.posts.size > 0 %}
-      {% for post in paginator.posts offset:0 %}
-        {% include article.html %}
-      {% endfor %}
-    {% endif %}
-  </div>
+  {% include pagination.html %}
 </div>
-
-{% include pagination.html %}

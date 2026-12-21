@@ -1,36 +1,29 @@
 ---
 layout: default
 ---
+{%- assign doc_file = page.doc_file | default: page.title | slugify | append: ".txt" -%}
+<div class="wrap wrap--doc">
+  <article class="win win--doc">
+    {% include winbar.html title=doc_file tag="div" %}
+    <div class="win__body">
 
-<div class="container">
-  <div class="row">
+      <header class="doc-head">
+        <h1 class="doc-title">{{ page.title | escape }}</h1>
+        {%- if page.description %}
+        <p class="doc-lede">{{ page.description }}</p>
+        {%- endif %}
+      </header>
 
-    <div class="col col-12">
-      <div class="page-head">
-        <h1 class="page-title">{{ page.title | escape }}</h1>
-        {% if page.description %}
-          <p class="page-description">{{ page.description }}</p>
-        {% endif %}
+      {%- if page.image %}
+      <figure class="frame doc-figure">
+        <img class="lazy" data-src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}">
+      </figure>
+      {%- endif %}
+
+      <div class="page__content prose">
+        {{ content }}
       </div>
-    </div>
 
-    {%if page.image %}
-    <div class="col col-12">
-      <div class="page-image animate">
-        <img class="lazy" data-src="{{site.baseurl}}{{page.image}}" alt="{{page.title}}">
-      </div>
-    </div>
-    {% endif %}
-
-  </div>
-</div>
-
-<!-- begin page -->
-<div class="container animate">
-  <article class="page">
-    <div class="page__content">
-      {{ content }}
     </div>
   </article>
 </div>
-<!-- end page -->

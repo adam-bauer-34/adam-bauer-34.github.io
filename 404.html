@@ -1,17 +1,19 @@
 ---
-layout: page
+layout: default
+title: Page not found
 permalink: /404.html
 ---
-
-<div class="container">
-  <div class="row">
-    <div class="col col-12">
-      <div class="error">
-        <h2 class="error__title">404</h2>
-        <p class="error__text">The requested page could not be found.</p>
-        <p><a href="{{site.baseurl}}/" class="button button--primary" style="border: none">This is probably my fault... anyway, here's a link to go back to the home page.</a></p>
-        <hr>
-      </div>
+<div class="wrap wrap--narrow">
+  <section class="win alert" role="alert" aria-labelledby="alert-title">
+    {% include winbar.html title="Error" tag="div" %}
+    <div class="win__body">
+      <pre class="alert__emote" aria-hidden="true">(╯°□°)╯︵ ┻━┻</pre>
+      <pre class="alert__emote alert__emote--cat" aria-hidden="true">(=｀ω´=)</pre>
+      <h1 class="alert__title" id="alert-title">404: The page could not be found.</h1>
+      <p class="alert__text">This is probably my fault... anyway, here's a link to go back to the home page.</p>
     </div>
-  </div>
+    <div class="win__foot">
+      <a class="btn btn--default" href="{{ '/' | relative_url }}">OK</a>
+    </div>
+  </section>
 </div>
