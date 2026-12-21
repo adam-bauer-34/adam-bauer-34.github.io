@@ -2,9 +2,31 @@
 layout: default
 image: '/images/profile.jpg'
 ---
+{%- comment -%}
+  The home page renders three candidate layouts; ?home=stacked|icons|cascade
+  or the switcher in the bottom-left picks one (remembered in localStorage).
+  Once a layout is chosen, delete the other two includes and the switcher.
+{%- endcomment -%}
+<div class="wrap home" id="home" data-home="stacked">
+  <script>
+    (function () {
+      var ok = { stacked: 1, icons: 1, cascade: 1 }, v = null;
+      try { v = new URLSearchParams(location.search).get("home"); } catch (e) {}
+      if (!ok[v]) { try { v = localStorage.getItem("home-layout"); } catch (e) {} }
+      if (ok[v]) document.getElementById("home").setAttribute("data-home", v);
+    })();
+  </script>
 
-{% include section-hero.html %}
+  {% include home/stacked.html %}
+  {% include home/icons.html %}
+  {% include home/cascade.html %}
+</div>
 
-{% include section-projects.html %}
+<div class="preview-switcher" role="group" aria-label="Preview home page layout">
+  <span class="preview-switcher__label">Home</span>
+  <button type="button" class="preview-switcher__btn" data-home-pick="stacked" aria-pressed="false">Stacked</button>
+  <button type="button" class="preview-switcher__btn" data-home-pick="icons" aria-pressed="false">Desktop icons</button>
+  <button type="button" class="preview-switcher__btn" data-home-pick="cascade" aria-pressed="false">Cascade</button>
+</div>
 
-{% include section-blog.html %}
+<script src="{{ '/js/home.js' | relative_url }}" defer></script>

@@ -1,0 +1,12 @@
+{%- assign hero = site.data.settings.hero -%}
+<h1 class="home-bio__title">{{ hero.hero__title }}</h1>
+<p class="home-bio__desc">{{ hero.hero__description }}</p>
+<div class="btn-row">
+  <a class="btn btn--default" href="{{ '/pubs/' | relative_url }}">Publications</a>
+  {%- if hero.hero__resume %}
+  <a class="btn" href="{{ hero.hero__resume | relative_url }}">Resume <span aria-hidden="true">(PDF)</span></a>
+  {%- endif %}
+  {%- if hero.hero__cv %}
+  <a class="btn" href="{{ hero.hero__cv | relative_url }}">CV <span aria-hidden="true">(PDF)</span></a>
+  {%- endif %}
+</div>

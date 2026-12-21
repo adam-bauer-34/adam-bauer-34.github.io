@@ -1,0 +1,80 @@
+{%- comment -%}
+  Home concept C: overlapping windows on a desk. Click (or tab into) a
+  window to bring it to the front (js/home.js). Collapses to a stack < 860px.
+{%- endcomment -%}
+{%- assign hero = site.data.settings.hero -%}
+{%- assign research = site.data.publications | where_exp: "p", "p.category != 'policy'" | where_exp: "p", "p.category != 'press'" | sort: "date" | reverse -%}
+{%- assign lp = research[0] -%}
+{%- assign lpost = site.posts[0] -%}
+<div class="home__variant home__variant--cascade">
+  <div class="home-cascade" data-cascade>
+
+    <section class="win cascade__readme">
+      {% include winbar.html title="Read Me" tag="div" %}
+      <div class="win__body">{% include home/bio.html %}</div>
+    </section>
+
+    <section class="win cascade__portrait" aria-label="Portrait">
+      {% include winbar.html title="portrait.jpg" tag="div" %}
+      <div class="win__body">
+        <img class="lazy" data-src="{{ hero.hero__image | relative_url }}" alt="{{ site.data.settings.author.author__name }}" style="display:block;width:100%;height:auto">
+      </div>
+    </section>
+
+    {%- if lp %}
+    {%- assign lp_href = "" -%}
+    {%- if lp.doi and lp.doi != "" %}{% assign lp_href = "https://doi.org/" | append: lp.doi %}{% elsif lp.links and lp.links.size > 0 %}{% assign lp_href = lp.links[0].url | relative_url %}{% endif %}
+    <section class="win cascade__paper" aria-labelledby="csc-paper">
+      {% include winbar.html title="Latest paper" id="csc-paper" %}
+      <div class="win__body">
+        <div class="cascade-paper__year">{{ lp.date | date: "%Y" }}{% if lp.badge %} &middot; {{ lp.badge }}{% endif %}</div>
+        <h3 class="cascade-paper__title">{{ lp.title }}</h3>
+        <p class="cascade-paper__meta">{% if lp.status %}{{ lp.status }} {% endif %}<cite>{{ lp.venue }}</cite></p>
+        <div class="btn-row">
+          {%- if lp_href != "" %}<a class="btn btn--sm btn--default" href="{{ lp_href }}"{% if lp_href contains "://" %} target="_blank" rel="noopener"{% endif %}>Read paper</a>{% endif %}
+          <a class="btn btn--sm" href="{{ '/pubs/' | relative_url }}">All publications</a>
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if lpost %}
+    <section class="win cascade__post" aria-labelledby="csc-post">
+      {% include winbar.html title="Latest post" id="csc-post" %}
+      <div class="win__body">
+        <div class="cascade-post">
+          {%- if lpost.image %}
+          <span class="frame"><img class="lazy" data-src="{{ lpost.image | relative_url }}" alt=""></span>
+          {%- endif %}
+          <div>
+            <time class="card__kicker" datetime="{{ lpost.date | date_to_xmlschema }}">{{ lpost.date | date: "%b %-d, %Y" }}</time>
+            <h3 class="card__title" style="margin-top:4px"><a href="{{ lpost.url | relative_url }}">{{ lpost.title }}</a></h3>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--sm" href="{{ '/blog/' | relative_url }}">All posts</a>
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    <section class="win cascade__works" aria-labelledby="csc-works">
+      {% include winbar.html title=site.data.settings.projects__settings.projects__title id="csc-works" count=6 %}
+      <div class="win__body">
+        <ul class="proj-icons">
+          {%- assign recent_projects = site.projects | reverse %}
+          {%- for project in recent_projects limit: 6 %}
+          <li>
+            <a class="proj-icon" href="{{ project.url | relative_url }}">
+              <img class="lazy" data-src="{{ project.image | relative_url }}" alt="">
+              <span class="proj-icon__label">{{ project.title }}</span>
+            </a>
+          </li>
+          {%- endfor %}
+        </ul>
+        <div class="win-more"><a class="btn btn--sm" href="{{ '/projects/' | relative_url }}">All projects &rarr;</a></div>
+      </div>
+    </section>
+
+  </div>
+</div>

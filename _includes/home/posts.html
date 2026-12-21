@@ -1,0 +1,14 @@
+{%- assign bs = site.data.settings.blog__settings -%}
+{%- assign hb_id = include.id | default: "home-posts" -%}
+<section class="win" aria-labelledby="{{ hb_id }}">
+  {% include winbar.html title=bs.blog__title id=hb_id %}
+  <div class="win__body">
+    {%- if bs.blog__description %}<p class="win-lede">{{ bs.blog__description }}</p>{% endif %}
+    <ul class="card-grid">
+      {%- for post in site.posts limit: 3 %}
+        {% include article.html %}
+      {%- endfor %}
+    </ul>
+    <div class="win-more"><a class="btn btn--sm" href="{{ '/blog/' | relative_url }}">All posts &rarr;</a></div>
+  </div>
+</section>

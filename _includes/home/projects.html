@@ -1,0 +1,15 @@
+{%- assign ps = site.data.settings.projects__settings -%}
+{%- assign hp_id = include.id | default: "home-projects" -%}
+<section class="win" aria-labelledby="{{ hp_id }}">
+  {% include winbar.html title=ps.projects__title id=hp_id %}
+  <div class="win__body">
+    {%- if ps.projects__description %}<p class="win-lede">{{ ps.projects__description }}</p>{% endif %}
+    <ul class="card-grid">
+      {%- assign recent_projects = site.projects | reverse %}
+      {%- for project in recent_projects limit: 6 %}
+        {% include project-card.html %}
+      {%- endfor %}
+    </ul>
+    <div class="win-more"><a class="btn btn--sm" href="{{ '/projects/' | relative_url }}">All projects &rarr;</a></div>
+  </div>
+</section>
