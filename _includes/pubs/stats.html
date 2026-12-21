@@ -6,14 +6,14 @@
 {%- assign max_per_year = 1 -%}
 {%- for g in by_year -%}{%- if g.items.size > max_per_year -%}{%- assign max_per_year = g.items.size -%}{%- endif -%}{%- endfor -%}
 
-<section class="pubs-win pubs-stats" aria-labelledby="pubs-stats-title">
-  <div class="pubs-win__bar">
-    <span class="pubs-win__close" aria-hidden="true"></span>
-    <h2 class="pubs-win__title" id="pubs-stats-title">About These Publications</h2>
-    <span class="pubs-win__zoom" aria-hidden="true"></span>
+<section class="win pubs-stats" aria-labelledby="pubs-stats-title">
+  <div class="win__bar">
+    <span class="win__close" aria-hidden="true"></span>
+    <h2 class="win__title" id="pubs-stats-title">About These Publications</h2>
+    <span class="win__zoom" aria-hidden="true"></span>
   </div>
 
-  <div class="pubs-win__body pubs-stats__body">
+  <div class="win__body pubs-stats__body">
     <div class="pubs-stats__figures">
       <div class="stat stat--hero">
         <span class="stat__value" data-stat="total">{{ pubs.size }}</span>

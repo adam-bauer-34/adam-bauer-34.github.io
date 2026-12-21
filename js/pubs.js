@@ -1,5 +1,5 @@
 /* =====================================================================
-   Publications page: search, tag filters, live stats, theme switcher.
+   Publications page: search, tag filters, live stats.
    Everything is rendered server-side by Jekyll; this only hides/shows
    entries and recomputes the numbers for whatever is visible.
    ===================================================================== */
@@ -11,7 +11,6 @@
 
   var ME = root.getAttribute('data-me');
   var CURRENT_YEAR = root.getAttribute('data-current-year');
-  var THEMES = ['desktop', 'platinum', 'catalog'];
 
   var $ = function (sel, el) { return (el || root).querySelector(sel); };
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); };
@@ -206,20 +205,6 @@
     if (/INPUT|TEXTAREA|SELECT/.test(tag) || (document.activeElement && document.activeElement.isContentEditable)) return;
     if (input) { e.preventDefault(); input.focus(); input.select(); }
   });
-
-  /* ---------------- Theme switcher (preview only) ---------------- */
-  function setTheme(t) {
-    if (THEMES.indexOf(t) === -1) return;
-    root.setAttribute('data-theme', t);
-    try { localStorage.setItem('pubs-theme', t); } catch (err) { /* private mode */ }
-    $$('[data-theme-pick]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-theme-pick') === t ? 'true' : 'false');
-    });
-  }
-  $$('[data-theme-pick]').forEach(function (b) {
-    b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme-pick')); });
-  });
-  setTheme(root.getAttribute('data-theme'));
 
   /* ---------------- Go ---------------- */
   readUrl();
