@@ -1,7 +1,0 @@
-{%- comment -%}
-  Desktop icon link. Params: href, label, kind (folder | doc | pdf | home | mail), tone (a | b | c), external
-{%- endcomment -%}
-<a class="desk-icon" href="{% if include.external %}{{ include.href }}{% else %}{{ include.href | relative_url }}{% endif %}"{% if include.external %} target="_blank" rel="noopener"{% endif %}>
-  {% include px-icon.html kind=include.kind tone=include.tone %}
-  <span class="desk-icon__label">{{ include.label }}</span>
-</a>

@@ -10,12 +10,13 @@ description: Unsolicited commentary on a variety of topics, ranging from my old 
   </header>
 
   <section class="win" aria-labelledby="posts-title">
-    {%- if paginator.total_pages > 1 %}
-      {%- capture posts_title %}Posts &middot; page {{ paginator.page }} of {{ paginator.total_pages }}{% endcapture %}
+    {%- if paginator.page > 1 %}
+      {%- capture posts_title %}blog/page/{{ paginator.page }}/{% endcapture %}
     {%- else %}
-      {%- assign posts_title = "Posts" %}
+      {%- assign posts_title = "blog/" %}
     {%- endif %}
-    {% include winbar.html title=posts_title id="posts-title" %}
+    {%- capture posts_count %}{{ paginator.total_posts }} posts{% endcapture %}
+    {% include winbar.html title=posts_title id="posts-title" count=posts_count %}
     <div class="win__body">
       <ul class="card-grid">
         {%- for post in paginator.posts %}

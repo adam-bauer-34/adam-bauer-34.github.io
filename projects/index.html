@@ -10,7 +10,7 @@ description: Work is ordered by recency. Please feel free to reach out if you're
   </header>
 
   <section class="win" aria-labelledby="projects-title">
-    {% include winbar.html title="Projects" id="projects-title" count=site.projects.size %}
+    {% include winbar.html title="projects/" id="projects-title" count=site.projects.size %}
     <div class="win__body">
       <ul class="card-grid">
         {%- for project in site.projects reversed %}

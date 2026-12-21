@@ -1,5 +1,6 @@
 {%- comment -%}
-  Menu bar. Hooks for js/common.js: .main-nav (.is-open), .icon__menu,
+  Menu bar + icon dock nav (styled in _sass/desktop/_menubar.scss).
+  Hooks for js/common.js: .main-nav (.is-open), .icon__menu,
   .nav__icon-close, .toggle-theme-js, [data-clock].
 {%- endcomment -%}
 {%- assign nav_url = page.url -%}
@@ -34,9 +35,9 @@
             </a>
           </li>
           {%- endfor %}
-          {%- comment -%} Extra shortcuts shown only in the icon dock layout {%- endcomment -%}
+          {%- comment -%} File shortcuts below the folders {%- endcomment -%}
           {%- if site.data.settings.hero.hero__cv %}
-          <li class="nav__item nav__item--dock">
+          <li class="nav__item nav__item--file">
             <a href="{{ site.data.settings.hero.hero__cv | relative_url }}" class="nav__link">
               {%- include px-icon.html kind="pdf" class="nav__ico" -%}
               <span class="nav__text">CV.pdf</span>
@@ -44,7 +45,7 @@
           </li>
           {%- endif %}
           {%- if site.data.settings.hero.hero__resume %}
-          <li class="nav__item nav__item--dock">
+          <li class="nav__item nav__item--file">
             <a href="{{ site.data.settings.hero.hero__resume | relative_url }}" class="nav__link">
               {%- include px-icon.html kind="pdf" class="nav__ico" -%}
               <span class="nav__text">Resume.pdf</span>
@@ -62,7 +63,7 @@
         <svg class="toggle-sun" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 0h2v2H7zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z"/></svg>
       </button>
       {%- endif %}
-      <time class="menubar__clock" data-clock aria-label="Current time"></time>
+      <time class="menubar__clock" data-clock><span class="menubar__date" data-clock-date></span><span class="menubar__time" data-clock-time></span></time>
       <button type="button" class="btn btn--sm icon__menu" aria-controls="main-nav" aria-expanded="false">&#8801; Menu</button>
     </div>
 

@@ -87,14 +87,18 @@ document.addEventListener("DOMContentLoaded", function() {
   // Menu bar clock
   ======================= */
   if (clock) {
-    var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      clockDate = clock.querySelector("[data-clock-date]") || clock,
+      clockTime = clock.querySelector("[data-clock-time]") || clock;
     var tick = function () {
       var now = new Date(),
         h = now.getHours(),
         m = now.getMinutes(),
         ampm = h < 12 ? "AM" : "PM";
       h = h % 12 || 12;
-      clock.textContent = DAYS[now.getDay()] + " " + h + ":" + (m < 10 ? "0" : "") + m + " " + ampm;
+      clockDate.textContent = DAYS[now.getDay()] + " " + MONTHS[now.getMonth()] + " " + now.getDate();
+      clockTime.textContent = h + ":" + (m < 10 ? "0" : "") + m + " " + ampm;
       clock.setAttribute("datetime", now.toISOString());
     };
     tick();

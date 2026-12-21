@@ -50,17 +50,5 @@
     {% endif %}
   </script>
 
-  <script>
-    // Layout preview (stacked | icons | dock). ?layout= or the switcher sets it;
-    // it is remembered across pages. Remove once a layout is chosen.
-    (function () {
-      var ok = { stacked: 1, icons: 1, dock: 1 }, v = null, q = null;
-      try { var p = new URLSearchParams(location.search); q = p.get("layout") || p.get("home"); } catch (e) {}
-      if (ok[q]) { v = q; try { localStorage.setItem("site-layout", v); } catch (e) {} }
-      else { try { v = localStorage.getItem("site-layout"); } catch (e) {} }
-      document.documentElement.setAttribute("data-layout", ok[v] ? v : "stacked");
-    })();
-  </script>
-
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>

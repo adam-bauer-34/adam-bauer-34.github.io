@@ -2,13 +2,22 @@
 layout: default
 image: '/images/profile.jpg'
 ---
-{%- comment -%}
-  The home page renders one variant per preview layout; html[data-layout]
-  (set in _includes/head.html, switched by _includes/preview-switcher.html)
-  decides which one shows. Once a layout is chosen, delete the others.
-{%- endcomment -%}
-<div class="wrap home" id="home">
-  {% include home/stacked.html %}
-  {% include home/icons.html %}
-  {% include home/dock.html %}
+{%- assign hero = site.data.settings.hero -%}
+<div class="wrap home">
+  <section class="win home-readme">
+    {% include winbar.html title="README.md" tag="div" %}
+    <div class="win__body home-readme__body">
+      <figure class="win win--mini home-portrait">
+        {% include winbar.html title="portrait.jpg" tag="div" %}
+        <div class="win__body">
+          <img class="lazy" data-src="{{ hero.hero__image | relative_url }}" alt="{{ site.data.settings.author.author__name }}">
+        </div>
+      </figure>
+      <div>{% include home/bio.html %}</div>
+    </div>
+  </section>
+
+  {% include home/papers.html %}
+  {% include home/projects.html %}
+  {% include home/posts.html %}
 </div>

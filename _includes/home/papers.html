@@ -1,7 +1,7 @@
 {%- assign research = site.data.publications | where_exp: "p", "p.category != 'policy'" | where_exp: "p", "p.category != 'press'" | sort: "date" | reverse -%}
 {%- assign hpp_id = include.id | default: "home-papers" -%}
 <section class="win" aria-labelledby="{{ hpp_id }}">
-  {% include winbar.html title="Latest papers" id=hpp_id %}
+  {% include winbar.html title="latest-papers.txt" id=hpp_id %}
   <div class="win__body">
     <ul class="paper-list">
       {%- for pub in research limit: 3 %}

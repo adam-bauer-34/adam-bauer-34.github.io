@@ -18,7 +18,7 @@ permalink: /tags/
 
   {%- for word in tag_words %}
   <section class="win tags__inner" id="{{ word | cgi_escape }}" hidden>
-    {%- capture tag_title %}#{{ word }}{% endcapture %}
+    {%- capture tag_title %}tags/{{ word }}/{% endcapture %}
     {%- capture tag_count %}{{ site.tags[word].size }} {% if site.tags[word].size == 1 %}post{% else %}posts{% endif %}{% endcapture %}
     {% include winbar.html title=tag_title count=tag_count %}
     <div class="win__body">

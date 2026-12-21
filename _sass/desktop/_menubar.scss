@@ -1,5 +1,5 @@
 // =====================================================================
-// Menu bar (site header)
+// Menu bar (site header) + icon dock nav
 // Hooks used by js/common.js: .main-nav(.is-open), .icon__menu,
 // .nav__icon-close, .toggle-theme-js, [data-clock]
 // =====================================================================
@@ -16,9 +16,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  max-width: 1240px;
   height: 40px;
-  margin: 0 auto;
   padding: 0 12px;
 }
 .menubar__brand {
@@ -49,29 +47,6 @@ a.menubar__brand:hover { color: var(--p-ink); }
   box-shadow: 2px 2px 0 var(--p-moss);
 }
 
-.main-nav { flex: 1 1 auto; }
-.main-nav__head { display: none; }
-.nav__list {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.nav__link {
-  display: block;
-  height: 40px;
-  padding: 0 12px;
-  font-family: var(--p-font-ui);
-  font-size: 14.5px;
-  line-height: 40px;
-  color: var(--p-ink);
-  text-decoration: none;
-  white-space: nowrap;
-}
-a.nav__link:hover { color: var(--p-ink); background: var(--p-cream); }
-a.nav__link.is-active,
-a.nav__link.is-active:hover { color: var(--p-surface); background: var(--p-ink); }
-
 .menubar__right {
   display: flex;
   align-items: center;
@@ -79,6 +54,8 @@ a.nav__link.is-active:hover { color: var(--p-surface); background: var(--p-ink);
   margin-left: auto;
 }
 .menubar__clock {
+  display: inline-flex;
+  gap: 10px;
   padding: 0 6px;
   font-family: var(--p-font-num);
   font-size: 14px;
@@ -107,6 +84,69 @@ a.nav__link.is-active:hover { color: var(--p-surface); background: var(--p-ink);
 
 .icon__menu { display: none; }
 
+// =====================================================================
+// Icon dock: the site nav is a column of desktop icons pinned to the
+// left edge. Below the nav breakpoint it opens from "≡ Menu" as an icon
+// grid in a dropdown window.
+// =====================================================================
+$dock-w: 116px;
+
+.main-nav__head { display: none; }
+.nav__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 2px;
+  font-family: var(--p-font-ui);
+  line-height: 1.35;
+  text-align: center;
+  color: var(--p-ink);
+  text-decoration: none;
+}
+a.nav__link:hover { color: var(--p-ink); }
+.nav__text {
+  padding: 1px 6px;
+  font-size: 13px;
+  background: var(--p-surface);
+}
+a.nav__link:hover .ico-fill,
+a.nav__link:focus-visible .ico-fill,
+a.nav__link.is-active .ico-fill { filter: brightness(.82); }
+a.nav__link:hover .nav__text { text-decoration: underline; text-underline-offset: 2px; }
+a.nav__link.is-active .nav__text { color: var(--p-surface); background: var(--p-ink); text-decoration: none; }
+
+@media only screen and (min-width: #{$bp-nav + 1px}) {
+  .main-nav {
+    position: fixed;
+    top: 41px;
+    bottom: 0;
+    left: 0;
+    z-index: 80;
+    width: $dock-w;
+    padding: 16px 0 20px;
+    overflow-y: auto;
+    scrollbar-width: none; // still scrolls on short screens, without a visible track
+    &::-webkit-scrollbar { display: none; }
+  }
+  .nav__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav__item:not(.nav__item--file) + .nav__item--file { margin-top: 10px; } // small gap before the PDFs
+  .nav__link { width: 104px; }
+
+  .content,
+  .site-footer { padding-left: $dock-w; }
+}
+
 @media only screen and (max-width: $bp-nav) {
   .icon__menu { display: inline-flex; }
 
@@ -116,7 +156,7 @@ a.nav__link.is-active:hover { color: var(--p-surface); background: var(--p-ink);
     right: 12px;
     z-index: 110;
     display: none;
-    width: 240px;
+    width: 316px;
   }
   .main-nav.is-open { display: block; }
   .main-nav__box {
@@ -129,8 +169,15 @@ a.nav__link.is-active:hover { color: var(--p-surface); background: var(--p-ink);
     padding: 0;
     cursor: pointer;
   }
-  .nav__list { flex-direction: column; padding: 6px 0; }
-  .nav__link { height: auto; padding: 8px 16px; line-height: 1.4; }
+  .nav__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 4px;
+    padding: 16px 8px 14px;
+  }
+  .nav__link { gap: 4px; padding: 2px; line-height: 1.3; }
+  .nav__ico { width: 40px; height: auto; }
+  .nav__text { padding: 1px 4px; font-size: 12px; word-break: break-word; }
 }
 
 @media only screen and (max-width: $bp-mobile) {

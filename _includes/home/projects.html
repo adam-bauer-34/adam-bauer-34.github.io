@@ -1,7 +1,8 @@
 {%- assign ps = site.data.settings.projects__settings -%}
 {%- assign hp_id = include.id | default: "home-projects" -%}
+{%- assign hp_title = ps.projects__title | slugify | append: ".txt" -%}
 <section class="win" aria-labelledby="{{ hp_id }}">
-  {% include winbar.html title=ps.projects__title id=hp_id %}
+  {% include winbar.html title=hp_title id=hp_id %}
   <div class="win__body">
     {%- if ps.projects__description %}<p class="win-lede">{{ ps.projects__description }}</p>{% endif %}
     <ul class="card-grid">
