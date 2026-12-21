@@ -33,7 +33,7 @@ button { font: inherit; color: inherit; }
 ::selection { color: var(--p-ink); background: var(--p-highlight); }
 :focus-visible { outline: 2px solid var(--p-focus); outline-offset: 2px; }
 
-.content { display: block; padding: 40px 0 24px; }
+.content { display: block; padding-top: 40px; padding-bottom: 24px; } // left offset for the dock: _menubar.scss
 @media only screen and (max-width: $bp-mobile) {
   .content { padding-top: 24px; }
 }

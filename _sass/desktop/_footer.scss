@@ -1,8 +1,9 @@
 // =====================================================================
-// Footer: "About the Author" window + status bar
+// Footer: about-adam.txt window + status bar
 // =====================================================================
 
-.site-footer { padding: 20px 0 32px; }
+// Top/bottom only: the left offset for the icon dock comes from _menubar.scss.
+.site-footer { padding-top: 20px; padding-bottom: 32px; }
 
 .footer-win { margin-bottom: 18px; }
 .footer-win__body {
