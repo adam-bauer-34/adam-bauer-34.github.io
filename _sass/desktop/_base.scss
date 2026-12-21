@@ -1,0 +1,76 @@
+// =====================================================================
+// Base: the desk, type, links, utilities
+// =====================================================================
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--p-font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--p-ink);
+  background-color: var(--p-bg);
+  background-image: radial-gradient(var(--p-dither) 1px, transparent 1.3px);
+  background-size: 4px 4px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  &.disable-animation *,
+  &.disable-animation *::before,
+  &.disable-animation *::after { transition: none !important; }
+}
+
+h1, h2, h3, h4, h5, h6 { margin: 0; color: var(--p-ink); line-height: 1.25; }
+p, ul, ol, figure, blockquote, table, pre { margin: 0; }
+ul, ol { padding: 0; }
+img { max-width: 100%; height: auto; vertical-align: middle; }
+a { color: var(--p-link); }
+a:hover { color: var(--p-link); }
+button { font: inherit; color: inherit; }
+::selection { color: var(--p-ink); background: var(--p-highlight); }
+:focus-visible { outline: 2px solid var(--p-focus); outline-offset: 2px; }
+
+.content { display: block; padding: 40px 0 24px; }
+@media only screen and (max-width: $bp-mobile) {
+  .content { padding-top: 24px; }
+}
+
+// Page widths
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.wrap--doc { max-width: 860px; }
+.wrap--narrow { max-width: 620px; }
+
+.sr-only, .screen-reader-text {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+[hidden] { display: none !important; }
+
+// Lazy images fade in once loaded (LazyLoad adds .loaded)
+.lazy { opacity: 0; transition: opacity .3s ease-in-out; }
+.lazy.loaded { opacity: 1; }
+
+// Click-to-zoom (Lightense)
+.lightense-backdrop { background-color: var(--p-bg) !important; }
+
+// Category + tone hooks (shared by pubs, home, project pages)
+.cat-working { --cat: var(--p-c-working); }
+.cat-peer    { --cat: var(--p-c-peer); }
+.cat-policy  { --cat: var(--p-c-policy); }
+.cat-press   { --cat: var(--p-c-press); }
+.tone-moss  { --tone: var(--p-tone-moss); }
+.tone-clay  { --tone: var(--p-tone-clay); }
+.tone-slate { --tone: var(--p-tone-slate); }
+.tone-ochre { --tone: var(--p-tone-ochre); }
+.tone-sand  { --tone: var(--p-tone-sand); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

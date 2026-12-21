@@ -1,174 +1,18 @@
 // =====================================================================
-// Publications page: shared structure.
-// Every color, font and chrome detail is a CSS variable that the theme
-// files (_theme-desktop / _theme-platinum / _theme-catalog) fill in.
-// Avoid min()/max()/clamp() and slash shorthands: GitHub Pages still
-// compiles this with Ruby Sass.
+// Publications page (/pubs/). Uses the global tokens and .win chrome;
+// everything here is specific to the stats window, filters and entries.
 // =====================================================================
 
 $pubs-tablet: 860px;
 $pubs-mobile: 560px;
 
-// ---- Defaults (Desktop light), so the page is styled even before a theme matches
 .pubs {
-  // earth palette
-  --p-cream: #F4ECD8;
-  --p-paper: #FBF7EE;
-  --p-ink: #2E2A24;
-  --p-ink-2: #5E554A;
-  --p-moss: #4C7A34;
-  --p-forest: #2F5A3A;
-  --p-slate: #2F6A9E;
-  --p-sky: #8FB0C4;
-  --p-ochre: #B07A1C;
-  --p-clay: #8A4322;
-  --p-sand: #D9C7A1;
-
-  // category colors (validated as a 4-slot categorical set on #FBF7EE)
-  --p-c-peer: #4C7A34;
-  --p-c-working: #2F6A9E;
-  --p-c-policy: #B07A1C;
-  --p-c-press: #8A4322;
-
-  // tag tones
-  --p-tone-moss: #4C7A34;
-  --p-tone-clay: #8A4322;
-  --p-tone-slate: #2F6A9E;
-  --p-tone-ochre: #B07A1C;
-  --p-tone-sand: #B9A57C;
-
-  --p-line: var(--p-ink);
-  --p-shadow: var(--p-ink);
-  --p-bg: var(--p-cream);
-  --p-surface: var(--p-paper);
-  --p-rule: rgba(46, 42, 36, .16);
-  --p-link: var(--p-forest);
-  --p-focus: var(--p-slate);
-  --p-highlight: rgba(176, 122, 28, .28);
-
-  --p-font-ui: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
-  --p-font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --p-font-num: 'DotGothic16', 'IBM Plex Mono', monospace;
-  --p-font-mono: 'IBM Plex Mono', Menlo, monospace;
-  --p-font-title: 'Pixelify Sans', 'IBM Plex Sans', sans-serif;
-
+  position: relative;
   --unit: 13px; // chart: px of bar height per publication
-
-  position: relative;
-  padding: 56px 0 96px;
-  color: var(--p-ink);
-  background-color: var(--p-bg);
-  font-family: var(--p-font-body);
-  font-size: 16px;
-  line-height: 1.55;
-  -webkit-font-smoothing: auto;
-
-  @media only screen and (max-width: $pubs-mobile) {
-    padding: 32px 0 72px;
-    font-size: 15px;
-  }
 }
-
-// ---- Scoped resets against the Hilton theme's global element styles
-.pubs h1, .pubs h2, .pubs h3, .pubs h4,
-.pubs p, .pubs ul, .pubs ol, .pubs figure, .pubs table {
-  margin: 0;
-}
-.pubs ul, .pubs ol { padding: 0; list-style: none; }
-.pubs li { margin: 0; }
-.pubs a { color: var(--p-link); }
-.pubs a:hover { color: var(--p-link); }
-.pubs [hidden] { display: none !important; }
-.pubs .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-.pubs :focus-visible { outline: 2px solid var(--p-focus); outline-offset: 2px; }
-
-.pubs__wrap {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-// ---- Page head
 .pubs__head { margin-bottom: 28px; }
-.pubs__title {
-  font-family: var(--p-font-title);
-  font-weight: 600;
-  font-size: 44px;
-  line-height: 1.1;
-  letter-spacing: .01em;
-  color: var(--p-ink);
-}
-.pubs__intro {
-  max-width: 70ch;
-  margin-top: 10px;
-  color: var(--p-ink-2);
-  font-size: 15.5px;
-
-  a { text-decoration: underline; text-underline-offset: 2px; }
-  sup { font-size: .7em; }
-}
-
-// ---- Category + tone hooks
-.cat-working { --cat: var(--p-c-working); }
-.cat-peer    { --cat: var(--p-c-peer); }
-.cat-policy  { --cat: var(--p-c-policy); }
-.cat-press   { --cat: var(--p-c-press); }
-.tone-moss  { --tone: var(--p-tone-moss); }
-.tone-clay  { --tone: var(--p-tone-clay); }
-.tone-slate { --tone: var(--p-tone-slate); }
-.tone-ochre { --tone: var(--p-tone-ochre); }
-.tone-sand  { --tone: var(--p-tone-sand); }
-
-// ---- Windows (each theme dresses these differently)
-.pubs-win {
-  position: relative;
-  margin-bottom: 28px;
-  background: var(--p-surface);
-}
-.pubs-win__bar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 26px;
-  padding: 3px 36px;
-}
-.pubs-win__title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 10px;
-  font-family: var(--p-font-title);
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 20px;
-  color: var(--p-ink);
-}
-.pubs-win__swatch {
-  width: 10px;
-  height: 10px;
-  flex: none;
-  background: var(--cat);
-}
-.pubs-win__count {
-  font-family: var(--p-font-num);
-  font-size: 13px;
-  color: var(--p-ink-2);
-}
-.pubs-win__close,
-.pubs-win__zoom { display: none; }
-.pubs-win__body { padding: 20px 24px 22px; }
-
-@media only screen and (max-width: $pubs-mobile) {
-  .pubs-win__body { padding: 16px 16px 18px; }
-}
+.pubs__intro sup { font-size: .7em; }
+.pubs-section, .pubs-toolbar { scroll-margin-top: 56px; }
 
 // ---- Stats
 .pubs-stats__body {
@@ -682,43 +526,23 @@ a.stat--cat:hover .stat__label { color: var(--p-ink); text-decoration: underline
 // "Default button" ring
 .pub-btn--default { position: relative; }
 
-// ---- Theme switcher (preview only)
-.pubs-switcher {
-  position: fixed;
-  left: 16px;
-  bottom: 16px;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px;
-  font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 12px;
-  color: #2E2A24;
-  background: #FBF7EE;
-  border: 1px solid #2E2A24;
-  border-radius: 6px;
-  box-shadow: 3px 3px 0 #2E2A24;
-}
-.pubs-switcher__label {
-  padding: 0 6px 0 4px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  font-size: 10.5px;
-}
-.pubs-switcher__btn {
-  padding: 4px 10px;
-  font: inherit;
-  color: inherit;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.pubs-switcher__btn:hover { border-color: #2E2A24; }
-.pubs-switcher__btn[aria-pressed="true"] { color: #FBF7EE; background: #2E2A24; }
-
 @media (prefers-reduced-motion: reduce) {
   .pubs *, .pubs *::before { transition: none !important; }
 }
+
+
+// ---- Desktop-theme details (formerly _theme-desktop.scss)
+.pubs-search__field { box-shadow: inset 1px 1px 0 rgba(46, 42, 36, .3); }
+:root[dark] .pubs-search__field { box-shadow: inset 1px 1px 0 rgba(0, 0, 0, .5); }
+.pubs .tag { border-radius: 4px; }
+.pubs .pub-btn { border-radius: 6px; }
+.pubs .badge { border-radius: 3px; }
+.pubs .pub-btn--default {
+  border-radius: 7px;
+  box-shadow: 0 0 0 2px var(--p-surface), 0 0 0 5px var(--p-line);
+  margin: 4px;
+}
+.pubs-dialog { box-shadow: 3px 3px 0 var(--p-shadow); }
+.pubs-dialog__icon { border-radius: 4px; }
+.pubs-year__label { font-size: 19px; }
+.pubs-chart__tip { border-radius: 0; }

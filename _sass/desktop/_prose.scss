@@ -1,0 +1,174 @@
+// =====================================================================
+// Prose: markdown content in posts, pages and project write-ups.
+// Keep the .page__content / .post__content / .project-content hooks:
+// js/common.js uses them for click-to-zoom and responsive iframes.
+// =====================================================================
+
+.prose {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--p-ink);
+  overflow-wrap: break-word;
+
+  > :first-child { margin-top: 0; }
+
+  p, ul, ol, blockquote, pre, table, figure, .highlight, .table-container, .gallery-box {
+    margin: 0 0 1.1em;
+  }
+
+  h1, h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 1.7em 0 .55em;
+    font-family: var(--p-font-title);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: .01em;
+
+    &::after {
+      content: "";
+      flex: 1 1 auto;
+      min-width: 24px;
+      border-top: 1px dotted var(--p-ink-2);
+    }
+  }
+  h1 { font-size: 27px; }
+  h2 { font-size: 23px; }
+  h3, h4, h5, h6 {
+    margin: 1.5em 0 .45em;
+    font-family: var(--p-font-body);
+    font-weight: 600;
+  }
+  h3 { font-size: 21px; }
+  h4 { font-size: 19px; }
+  h5, h6 { font-size: 17px; text-transform: uppercase; letter-spacing: .05em; }
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+
+  ul, ol { padding-left: 1.5em; }
+  ul { list-style: square; }
+  li + li { margin-top: .35em; }
+  li > ul, li > ol { margin: .35em 0 0; }
+  li::marker { color: var(--p-ink-2); }
+
+  strong { font-weight: 700; }
+
+  blockquote {
+    position: relative;
+    padding: 16px 22px;
+    font-style: italic;
+    background: var(--p-paper);
+    border: 1px solid var(--p-line);
+    box-shadow: 3px 3px 0 var(--p-shadow);
+
+    p:last-child { margin-bottom: 0; }
+    cite {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--p-font-ui);
+      font-size: 14px;
+      font-style: normal;
+      color: var(--p-ink-2);
+    }
+  }
+
+  code {
+    padding: 1px 5px;
+    font-family: var(--p-font-mono);
+    font-size: .86em;
+    background: var(--syntax-highlighting-background);
+    border: 1px solid var(--p-rule);
+    border-radius: 3px;
+  }
+  pre {
+    padding: 14px 16px;
+    overflow: auto;
+    font-family: var(--p-font-mono);
+    font-size: 14px;
+    line-height: 1.55;
+    background: var(--syntax-highlighting-background);
+    border: 1px solid var(--p-line);
+
+    code { padding: 0; font-size: inherit; background: none; border: 0; }
+  }
+  .highlight pre { margin: 0; }
+
+  hr {
+    height: 0;
+    margin: 2.2em 0;
+    border: 0;
+    border-top: 1px dashed var(--p-ink-2);
+  }
+
+  img { max-width: 100%; height: auto; }
+  iframe { max-width: 100%; border: 1px solid var(--p-line); }
+
+  .table-container { max-width: 100%; overflow-x: auto; }
+  table {
+    width: 100%;
+    font-family: var(--p-font-ui);
+    font-size: 15px;
+    border-collapse: collapse;
+  }
+  th, td {
+    padding: 8px 10px;
+    text-align: left;
+    border: 1px solid var(--p-rule);
+  }
+  th { font-weight: 600; background: var(--p-cream); }
+  tr:nth-child(even) td { background: rgba(0, 0, 0, .02); }
+
+  // Galleries: images become framed prints with a caption beneath
+  .gallery-box { margin: 1.8em 0; }
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+
+    img {
+      display: block;
+      flex: 1 1 0;
+      min-width: 0;
+      height: 280px !important;
+      object-fit: cover;
+      padding: 6px;
+      background: var(--p-paper);
+      border: 1px solid var(--p-line);
+      box-shadow: 3px 3px 0 var(--p-shadow);
+    }
+    img:only-child {
+      flex: 0 1 auto;
+      height: auto !important;
+      max-height: 640px;
+      object-fit: contain;
+    }
+  }
+  .gallery + em,
+  .gallery-box > em {
+    display: block;
+    max-width: 62ch;
+    margin: 14px auto 0;
+    font-family: var(--p-font-ui);
+    font-size: 13.5px;
+    font-style: normal;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--p-ink-2);
+  }
+
+  @media only screen and (max-width: $bp-mobile) {
+    font-size: 17px;
+
+    h1 { font-size: 23px; }
+    h2 { font-size: 20px; }
+    .gallery { flex-direction: column; }
+    .gallery img { flex: none; width: 100%; height: auto !important; }
+  }
+}
