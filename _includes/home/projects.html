@@ -1,6 +1,6 @@
 {%- assign ps = site.data.settings.projects__settings -%}
 {%- assign hp_id = include.id | default: "home-projects" -%}
-{%- assign hp_title = ps.projects__title | slugify | append: ".txt" -%}
+{%- assign hp_title = ps.projects__title | slugify | append: "/" -%}
 <section class="win" aria-labelledby="{{ hp_id }}">
   {% include winbar.html title=hp_title id=hp_id %}
   <div class="win__body">
