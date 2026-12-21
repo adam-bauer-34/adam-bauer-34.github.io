@@ -25,7 +25,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 { margin: 0; color: var(--p-ink); line-height: 1.25; }
 p, ul, ol, figure, blockquote, table, pre { margin: 0; }
-ul, ol { padding: 0; }
+ul, ol { padding: 0; list-style: none; } // markers only inside .prose (see _prose.scss)
 img { max-width: 100%; height: auto; vertical-align: middle; }
 a { color: var(--p-link); }
 a:hover { color: var(--p-link); }

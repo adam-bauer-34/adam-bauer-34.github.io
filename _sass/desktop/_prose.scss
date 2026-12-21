@@ -53,6 +53,7 @@
 
   ul, ol { padding-left: 1.5em; }
   ul { list-style: square; }
+  ol { list-style: decimal; }
   li + li { margin-top: .35em; }
   li > ul, li > ol { margin: .35em 0 0; }
   li::marker { color: var(--p-ink-2); }
