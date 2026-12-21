@@ -1,0 +1,112 @@
+// =====================================================================
+// Pixel icons (_includes/px-icon.html) and the icon dock layout
+// =====================================================================
+
+.px-icon { display: block; flex: none; overflow: visible; }
+.px-icon .ico-line { fill: none; stroke: var(--p-line); stroke-width: 1; }
+.px-icon .ico-fill { stroke: var(--p-line); stroke-width: 1; }
+.px-icon--a .ico-fill { fill: var(--p-icon-a); }
+.px-icon--b .ico-fill { fill: var(--p-icon-b); }
+.px-icon--c .ico-fill { fill: var(--p-icon-c); }
+.px-icon--doc .ico-fill { fill: var(--p-icon-doc); }
+.px-icon__band { fill: var(--p-clay); stroke: none; }
+
+// In the regular menu bar the icons and dock-only items stay hidden.
+.nav__ico { display: none; }
+.nav__item--dock { display: none; }
+
+// ---------------------------------------------------------------------
+// Icon dock (preview layout, html[data-layout="dock"]): the nav becomes
+// a column of desktop icons pinned to the left edge of every page.
+// ---------------------------------------------------------------------
+$dock-w: 116px;
+
+@media only screen and (min-width: #{$bp-nav + 1px}) {
+  [data-layout="dock"] {
+    .menubar__inner { max-width: none; }
+
+    .main-nav {
+      position: fixed;
+      top: 41px;
+      bottom: 0;
+      left: 0;
+      z-index: 80;
+      width: $dock-w;
+      padding: 16px 0 20px;
+      overflow-y: auto;
+      scrollbar-width: none; // still scrolls on short screens, without a visible track
+      &::-webkit-scrollbar { display: none; }
+    }
+    .nav__list {
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav__item--dock { display: block; }
+    .nav__item:not(.nav__item--dock) + .nav__item--dock { margin-top: 10px; } // small gap before the PDFs
+
+    .nav__link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      width: 104px;
+      height: auto;
+      padding: 4px 2px;
+      line-height: 1.35;
+      text-align: center;
+      white-space: normal;
+      background: transparent;
+    }
+    a.nav__link:hover,
+    a.nav__link.is-active,
+    a.nav__link.is-active:hover { color: var(--p-ink); background: transparent; }
+
+    .nav__ico { display: block; }
+    .nav__text {
+      padding: 1px 6px;
+      font-size: 13px;
+      background: var(--p-surface);
+    }
+    a.nav__link:hover .ico-fill,
+    a.nav__link:focus-visible .ico-fill,
+    a.nav__link.is-active .ico-fill { filter: brightness(.82); }
+    a.nav__link:hover .nav__text { text-decoration: underline; text-underline-offset: 2px; }
+    a.nav__link.is-active .nav__text { color: var(--p-surface); background: var(--p-ink); text-decoration: none; }
+
+    .content,
+    .site-footer { padding-left: $dock-w; }
+  }
+}
+
+// Below the nav breakpoint the dock lives in the "≡ Menu" dropdown window,
+// laid out as an icon grid.
+@media only screen and (max-width: $bp-nav) {
+  [data-layout="dock"] {
+    .main-nav { width: 316px; }
+    .nav__item--dock { display: block; }
+    .nav__list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px 4px;
+      padding: 16px 8px 14px;
+    }
+    .nav__link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 2px;
+      line-height: 1.3;
+      text-align: center;
+      background: transparent;
+    }
+    a.nav__link:hover,
+    a.nav__link.is-active,
+    a.nav__link.is-active:hover { color: var(--p-ink); background: transparent; }
+    .nav__ico { display: block; width: 40px; height: auto; }
+    .nav__text { padding: 1px 4px; font-size: 12px; word-break: break-word; }
+    a.nav__link.is-active .nav__text { color: var(--p-surface); background: var(--p-ink); }
+    a.nav__link.is-active .ico-fill { filter: brightness(.82); }
+  }
+}

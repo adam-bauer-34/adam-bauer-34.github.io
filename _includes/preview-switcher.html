@@ -1,0 +1,11 @@
+{%- comment -%}
+  Layout preview switcher (temporary). Shown on every page so the icon dock
+  can be compared site-wide. Delete this include, js/layout-preview.js and the
+  preview script in head.html once a layout is chosen.
+{%- endcomment -%}
+<div class="preview-switcher" role="group" aria-label="Preview site layout">
+  <span class="preview-switcher__label">Layout</span>
+  <button type="button" class="preview-switcher__btn" data-layout-pick="stacked" aria-pressed="false">Stacked</button>
+  <button type="button" class="preview-switcher__btn" data-layout-pick="icons" aria-pressed="false">Desktop icons</button>
+  <button type="button" class="preview-switcher__btn" data-layout-pick="dock" aria-pressed="false">Icon dock</button>
+</div>

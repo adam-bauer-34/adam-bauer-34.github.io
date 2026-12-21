@@ -85,12 +85,6 @@
   padding: 0 26px 22px;
 }
 
-// Inactive window (cascade home): plain bar, faded title
-.win.is-inactive .win__bar { background-image: none; }
-.win.is-inactive .win__title { color: var(--p-inactive); }
-.win.is-inactive .win__close,
-.win.is-inactive .win__zoom { visibility: hidden; }
-
 // Document windows (posts, pages, projects)
 .win--doc .win__body { padding: 34px 48px 44px; }
 

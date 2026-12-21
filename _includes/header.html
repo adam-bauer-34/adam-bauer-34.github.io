@@ -28,9 +28,29 @@
         <ul class="nav__list">
           {%- for item in site.data.settings.menu__settings.menu__items %}
           <li class="nav__item">
-            <a href="{{ item.url | relative_url }}" class="nav__link{% if nav_url == item.url %} is-active{% endif %}"{% if nav_url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+            <a href="{{ item.url | relative_url }}" class="nav__link{% if nav_url == item.url %} is-active{% endif %}"{% if nav_url == item.url %} aria-current="page"{% endif %}>
+              {%- include px-icon.html kind=item.icon tone=item.tone class="nav__ico" -%}
+              <span class="nav__text">{{ item.title }}</span>
+            </a>
           </li>
           {%- endfor %}
+          {%- comment -%} Extra shortcuts shown only in the icon dock layout {%- endcomment -%}
+          {%- if site.data.settings.hero.hero__cv %}
+          <li class="nav__item nav__item--dock">
+            <a href="{{ site.data.settings.hero.hero__cv | relative_url }}" class="nav__link">
+              {%- include px-icon.html kind="pdf" class="nav__ico" -%}
+              <span class="nav__text">CV.pdf</span>
+            </a>
+          </li>
+          {%- endif %}
+          {%- if site.data.settings.hero.hero__resume %}
+          <li class="nav__item nav__item--dock">
+            <a href="{{ site.data.settings.hero.hero__resume | relative_url }}" class="nav__link">
+              {%- include px-icon.html kind="pdf" class="nav__ico" -%}
+              <span class="nav__text">Resume.pdf</span>
+            </a>
+          </li>
+          {%- endif %}
         </ul>
       </div>
     </nav>

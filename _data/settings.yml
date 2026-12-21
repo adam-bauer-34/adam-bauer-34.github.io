@@ -9,19 +9,29 @@ color_scheme: auto # You can choose three modes auto, light, and dark. By defaul
 #-------------------------------
 # Navigation Settings
 menu__settings:
+  # icon: folder | doc | pdf | home | mail (pixel icons used by the icon dock); tone: a | b | c for folders
   menu__items:
     - title: 'Home'
       url: '/'
+      icon: home
     - title: 'About'
       url: '/about/'
+      icon: doc
     - title: 'Projects'
       url: '/projects/'
+      icon: folder
+      tone: a
     - title: 'Publications'
       url: '/pubs/'
+      icon: folder
+      tone: b
     - title: 'Blog'
       url: '/blog/'
+      icon: folder
+      tone: c
     - title: 'Contact'
       url: '/contact/'
+      icon: mail
       
       #submenu:
       #- url: '/about/'
