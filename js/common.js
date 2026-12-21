@@ -1,150 +1,151 @@
 document.addEventListener("DOMContentLoaded", function() {
   'use strict';
 
-  var html = document.querySelector('html'),
+  var html = document.documentElement,
     menuOpenIcon = document.querySelector(".icon__menu"),
     menuCloseIcon = document.querySelector(".nav__icon-close"),
     menuList = document.querySelector(".main-nav"),
     toggleTheme = document.querySelector(".toggle-theme-js"),
-    btnScrollToTop = document.querySelector(".top");
+    btnScrollToTop = document.querySelector(".top"),
+    clock = document.querySelector("[data-clock]");
 
 
   /* =======================================================
-  // Menu + Theme Switcher
+  // Menu (mobile dropdown window)
   ======================================================= */
-  menuOpenIcon.addEventListener("click", () => {
-    menuOpen();
-  });
-
-  menuCloseIcon.addEventListener("click", () => {
-    menuClose();
-  });
-
   function menuOpen() {
+    if (!menuList) return;
     menuList.classList.add("is-open");
+    if (menuOpenIcon) menuOpenIcon.setAttribute("aria-expanded", "true");
+    var first = menuList.querySelector(".nav__link");
+    if (first) first.focus();
   }
 
-  function menuClose() {
+  function menuClose(returnFocus) {
+    if (!menuList || !menuList.classList.contains("is-open")) return;
     menuList.classList.remove("is-open");
+    if (menuOpenIcon) {
+      menuOpenIcon.setAttribute("aria-expanded", "false");
+      if (returnFocus) menuOpenIcon.focus();
+    }
+  }
+
+  if (menuOpenIcon) {
+    menuOpenIcon.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (menuList && menuList.classList.contains("is-open")) menuClose(false);
+      else menuOpen();
+    });
+  }
+
+  if (menuCloseIcon) {
+    menuCloseIcon.addEventListener("click", function () { menuClose(true); });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") menuClose(true);
+  });
+
+  document.addEventListener("click", function (e) {
+    if (menuList && menuList.classList.contains("is-open") && !menuList.contains(e.target)) menuClose(false);
+  });
+
+
+  /* =======================================================
+  // Theme Switcher
+  ======================================================= */
+  function darkMode() {
+    if (html.hasAttribute("dark")) {
+      html.classList.remove("dark-mode");
+      html.removeAttribute("dark");
+      localStorage.removeItem("theme");
+    } else {
+      html.classList.add("dark-mode");
+      html.setAttribute("dark", "");
+      localStorage.setItem("theme", "dark");
+    }
+  }
+
+  var disableTransition;
+  function stopAnimation() {
+    document.body.classList.add("disable-animation");
+    clearTimeout(disableTransition);
+    disableTransition = setTimeout(function () {
+      document.body.classList.remove("disable-animation");
+    }, 100);
   }
 
   if (toggleTheme) {
-    toggleTheme.addEventListener("click", () => {
+    toggleTheme.addEventListener("click", function () {
+      stopAnimation();
       darkMode();
     });
-  };
-
-
-  // Theme Switcher
-  function darkMode() {
-    if (html.classList.contains('dark-mode')) {
-      html.classList.remove('dark-mode');
-      localStorage.removeItem("theme");
-      document.documentElement.removeAttribute("dark");
-    } else {
-      html.classList.add('dark-mode');
-      localStorage.setItem("theme", "dark");
-      document.documentElement.setAttribute("dark", "");
-    }
   }
 
 
-  /* ================================================================
-  // Stop Animations During Window Resizing and Switching Theme Modes
-  ================================================================ */
-  let disableTransition;
-
-  if (toggleTheme) {
-    toggleTheme.addEventListener("click", () => {
-      stopAnimation();
-    });
-
-    window.addEventListener("resize", () => {
-      stopAnimation();
-    });
-
-    function stopAnimation() {
-      document.body.classList.add("disable-animation");
-      clearTimeout(disableTransition);
-      disableTransition = setTimeout(() => {
-        document.body.classList.remove("disable-animation");
-      }, 100);
-    }
+  /* =======================
+  // Menu bar clock
+  ======================= */
+  if (clock) {
+    var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var tick = function () {
+      var now = new Date(),
+        h = now.getHours(),
+        m = now.getMinutes(),
+        ampm = h < 12 ? "AM" : "PM";
+      h = h % 12 || 12;
+      clock.textContent = DAYS[now.getDay()] + " " + h + ":" + (m < 10 ? "0" : "") + m + " " + ampm;
+      clock.setAttribute("datetime", now.toISOString());
+    };
+    tick();
+    setInterval(tick, 30000);
   }
 
 
   /* =======================
   // Responsive Videos
   ======================= */
-  reframe(".post__content iframe:not(.reframe-off), .page__content iframe:not(.reframe-off), .project-content iframe:not(.reframe-off)");
+  if (typeof reframe === "function") {
+    reframe(".post__content iframe:not(.reframe-off), .page__content iframe:not(.reframe-off), .project-content iframe:not(.reframe-off)");
+  }
 
 
   /* =======================
   // LazyLoad Images
   ======================= */
-  var lazyLoadInstance = new LazyLoad({
-    elements_selector: ".lazy"
-  })
+  if (typeof LazyLoad === "function") {
+    new LazyLoad({ elements_selector: ".lazy" });
+  }
 
 
   /* =======================
   // Zoom Image
   ======================= */
-  const lightense = document.querySelector(".page__content img, .post__content img, .project-content img, .gallery__image img"),
-  imageLink = document.querySelectorAll(".page__content a img, .post__content a img, .project-content a img, .gallery__image a img");
+  var proseImgs = ".page__content img, .post__content img, .project-content img",
+    imageLink = document.querySelectorAll(".page__content a img, .post__content a img, .project-content a img");
 
-  if (imageLink) {
-    for (var i = 0; i < imageLink.length; i++) imageLink[i].parentNode.classList.add("image-link");
-    for (var i = 0; i < imageLink.length; i++) imageLink[i].classList.add("no-lightense");
+  for (var i = 0; i < imageLink.length; i++) {
+    imageLink[i].parentNode.classList.add("image-link");
+    imageLink[i].classList.add("no-lightense");
   }
 
-  if (lightense) {
-    Lightense(".page__content img:not(.no-lightense), .post__content img:not(.no-lightense), .project-content img:not(.no-lightense), .gallery__image img:not(.no-lightense)", {
-    padding: 60,
-    offset: 30
-    });
-  }
-
-
-  /* ============================
-  // Testimonials Slider
-  ============================ */
-  if (document.querySelector(".my-slider")) {
-    var slider = tns({
-      container: ".my-slider",
-      items: 3,
-      slideBy: 1,
-      gutter: 32,
-      nav: true,
-      mouseDrag: true,
-      autoplay: false,
-      controls: false,
-      speed: 500,
-      responsive: {
-        1024: {
-          items: 3,
-        },
-        768: {
-          items: 2,
-        },
-        0: {
-          items: 1,
-        }
-      }
+  if (document.querySelector(proseImgs) && typeof Lightense === "function") {
+    Lightense(".page__content img:not(.no-lightense), .post__content img:not(.no-lightense), .project-content img:not(.no-lightense)", {
+      padding: 60,
+      offset: 30
     });
   }
 
 
   /* =================================
-  // Smooth scroll to the tags page
+  // Smooth scroll to in-page anchors
   ================================= */
-  document.querySelectorAll(".tag__link, .top__link").forEach(anchor => {
+  document.querySelectorAll(".tag__link, .top__link").forEach(function (anchor) {
     anchor.addEventListener("click", function (e) {
+      var target = document.querySelector(this.getAttribute("href"));
+      if (!target) return;
       e.preventDefault();
-
-      document.querySelector(this.getAttribute("href")).scrollIntoView({
-        behavior: "smooth"
-      });
+      target.scrollIntoView({ behavior: "smooth" });
     });
   });
 
@@ -152,14 +153,12 @@ document.addEventListener("DOMContentLoaded", function() {
   /* =======================
   // Scroll Top Button
   ======================= */
-  btnScrollToTop.addEventListener("click", function () {
-    if (window.scrollY != 0) {
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: "smooth"
-      })
-    }
-  });
+  if (btnScrollToTop) {
+    btnScrollToTop.addEventListener("click", function () {
+      if (window.scrollY !== 0) {
+        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+      }
+    });
+  }
 
 });

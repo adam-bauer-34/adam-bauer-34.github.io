@@ -1,83 +1,49 @@
-<!-- begin footer -->
-<footer class="footer">
+{%- comment -%}
+  Footer: "About the Author" window + status bar.
+  The photo gallery (settings.yml → gallery) is intentionally not rendered.
+{%- endcomment -%}
+{%- assign author = site.data.settings.author -%}
+<footer class="site-footer">
+  <div class="wrap">
 
-  <div class="footer__gallery">
-    {% if site.data.settings.gallery %}
-    <div class="gallery">
-      {% for image in site.data.settings.gallery.gallery__images %}
-      <div class="gallery__image">
-        <img src="{{site.baseurl}}{{image.url}}" alt="{{image.alt}}" loading="lazy">
-      </div>
-      {% endfor %}
-    </div>
-    {% endif %}
-  </div>
+    <section class="win footer-win" aria-labelledby="footer-title">
+      {% include winbar.html title="About the Author" id="footer-title" %}
+      <div class="win__body footer-win__body">
 
-  <div class="container">
-    <div class="row">
-      <div class="col-12">
-
-        <div class="footer__inner">
-          <div class="container">
-            <div class="row">
-      
-              <div class="col col-8 col-d-12">
-                <div class="footer__author">
-                  <div class="footer__author-avatar">
-                    <img class="lazy" data-src="{{site.data.settings.author.author__avatar}}" alt="{{site.data.settings.author.author__name}}">
-                  </div>
-                  <div class="footer__author-info">
-                    <h3 class="footer__author-name">{{site.data.settings.author.author__name}}</h3>
-                    <p class="footer__author-bio">{{site.data.settings.author.author__bio}}</p>
-                    {% if site.data.settings.social %}
-                    <div class="social">
-                      <ul class="social__list list-reset">
-                        {% for social in site.data.settings.social %}
-                        <li class="social__item">
-                          <a class="social__link" href="{{social.link}}" target="_blank" rel="noopener"
-                            aria-label="Social link"><i class="ion {{social.icon}}"></i></a>
-                        </li>
-                        {% endfor %}
-                      </ul>
-                    </div>
-                    {% endif %}
-                  </div>
-                </div>
-              </div>
-      
-              <div class="col col-4 col-d-12">
-                <div class="footer__nav">
-                  <h3 class="footer__nav-title">Navigation</h3>
-                  <ul class="footer__nav-list list-reset">
-                    {% for item in site.data.settings.footer_menu__settings.menu__items %}
-                    <li class="footer__nav-item">
-                      <a href="{{ item.url | relative_url }}" class="footer__nav-link">{{ item.title }}</a>
-                    </li>
-                    {% endfor %}
-                  </ul>
-                </div>
-              </div>
-      
-            </div>
+        <div class="footer-author">
+          <figure class="frame footer-author__avatar">
+            <img class="lazy" data-src="{{ author.author__avatar | relative_url }}" alt="{{ author.author__name }}">
+          </figure>
+          <div>
+            <h3 class="footer-author__name">{{ author.author__name }}</h3>
+            <p class="footer-author__bio">{{ author.author__bio }}</p>
+            {%- if site.data.settings.social %}
+            <ul class="btn-row" style="list-style:none;padding:0">
+              {%- for social in site.data.settings.social %}
+              {%- if social.icon contains "github" %}{% assign s_label = "GitHub" %}{% elsif social.icon contains "linkedin" %}{% assign s_label = "LinkedIn" %}{% else %}{% assign s_label = social.icon | remove: "ion-logo-" | capitalize %}{% endif %}
+              <li><a class="btn btn--sm" href="{{ social.link }}" target="_blank" rel="noopener"><i class="ion {{ social.icon }}" aria-hidden="true"></i>{{ s_label }}</a></li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
           </div>
         </div>
 
-      </div>
-    </div>
-  </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <h3 class="footer-nav__title">Navigation</h3>
+          <ul class="footer-nav__list">
+            {%- for item in site.data.settings.footer_menu__settings.menu__items %}
+            <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+            {%- endfor %}
+          </ul>
+        </nav>
 
-  <div class="container">
-    <div class="row">
-      <div class="col col-12">
-        <div class="footer__info">
-          <div class="footer__info-box">
-            <div class="copyright">{{site.time | date: '%Y'}} &copy; <a href="/">{{site.data.settings.title}}</a>. Crafted & Designed by <a href="https://jekyllthemes.io/developers/artem-sheludko">Artem Sheludko</a>. Photos by the wonderfully talented <a href="https://www.djlphotovideo.com/">Dom Lauricella</a>, taken at <a href="https://overwinter.coffee/">Overwinter Coffee</a>.</div>
-            <div class="top" title="Top"><i class="ion ion-ios-arrow-up"></i></div>
-          </div>
-        </div>
       </div>
-    </div>
-  </div>
+    </section>
 
+    <div class="statusbar">
+      <p>{{ site.time | date: '%Y' }} &copy; <a href="{{ '/' | relative_url }}">{{ site.data.settings.title }}</a>. Portrait by the wonderfully talented <a href="https://www.djlphotovideo.com/">Dom Lauricella</a>, taken at <a href="https://overwinter.coffee/">Overwinter Coffee</a>. Originally built on the Hilton theme by <a href="https://jekyllthemes.io/developers/artem-sheludko">Artem Sheludko</a>.</p>
+      <button type="button" class="btn btn--sm top" title="Back to top">&#9650; Top</button>
+    </div>
+
+  </div>
 </footer>
-<!-- end footer -->

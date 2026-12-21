@@ -1,73 +1,50 @@
-<!-- begin header -->
-<header class="header" id="top">
-  <div class="container-big">
-    <div class="row">
-      <div class="header__inner col col-12">
+{%- comment -%}
+  Menu bar. Hooks for js/common.js: .main-nav (.is-open), .icon__menu,
+  .nav__icon-close, .toggle-theme-js, [data-clock].
+{%- endcomment -%}
+{%- assign nav_url = page.url -%}
+{%- if page.collection == "posts" or page.url contains "/blog/page" -%}
+  {%- assign nav_url = "/blog/" -%}
+{%- elsif page.collection == "projects" -%}
+  {%- assign nav_url = "/projects/" -%}
+{%- elsif page.url == "/index.html" -%}
+  {%- assign nav_url = "/" -%}
+{%- endif -%}
 
-        <div class="logo">
-          <a class="logo__link" href="{{ site.baseurl }}/">
-          {% if site.data.settings.logo %}
-            <img class="logo__image" src="{{ site.baseurl }}{{ site.data.settings.logo }}" alt="{{ site.data.settings.title }}">
-          {% else %}
-            {{ site.data.settings.title }}
-          {% endif %}
-          </a>
+<header class="menubar" id="top">
+  <div class="menubar__inner">
+
+    <a class="menubar__brand" href="{{ '/' | relative_url }}">
+      <span class="menubar__logo" aria-hidden="true">AMB</span>
+      <span class="menubar__name">{{ site.data.settings.title }}</span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <div class="main-nav__box">
+        <div class="win__bar main-nav__head">
+          <button type="button" class="win__close nav__icon-close" aria-label="Close menu"></button>
+          <span class="win__title">Menu</span>
         </div>
-
-        <nav class="main-nav">
-          <div class="main-nav__box">
-            <div class="nav__icon-close">
-              <i class="ion ion-md-close"></i>
-            </div>
-            <div class="nav__title">Menu</div>
-            <ul class="nav__list list-reset">
-
-              {% for item in site.data.settings.menu__settings.menu__items %}
-                {% if item.submenu %}
-                <li class="nav__item dropdown">
-                  <span class="nav__link dropdown-toggle">{{ item.title }} <i class="ion ion-ios-arrow-down arrow-down"></i></span>
-                  <div class="dropdown-menu">
-                    {% for submenu-item in item.submenu %}
-                      <a href="{{ submenu-item.url }}" class="nav__link{% if page.url == submenu-item.url %} active-link{% endif %}">{{submenu-item.title}}</a>
-                    {% endfor %}
-                  </div>
-                </li>
-                {% else %}
-                <li class="nav__item">
-                  <a href="{{ item.url | relative_url }}" class="nav__link{% if page.url == item.url %} active-link{% endif %}">{{ item.title }}</a>
-                </li>
-                {% endif %}
-              {% endfor %}
-            </ul>
-          </div>
-        </nav>
-
-        <div class="nav-button">
-          <i class="nav__icon icon__menu ion ion-md-menu"></i>
-
-          {% if site.data.settings.color_scheme == "auto" %}
-          <div class="toggle-theme toggle-theme-js">
-            <div class="toggle-moon" title="Enable dark mode"><i class="ion ion-ios-moon"></i></div>
-            <div class="toggle-sun" title="Enable light mode"><i class="ion ion-ios-sunny"></i></div>
-          </div>
-          {% elsif site.data.settings.color_scheme == "light" %}
-          <div class="toggle-theme theme-light">
-            <div class="toggle-sun" title="Light mode"><i class="ion ion-ios-sunny"></i></div>
-          </div>
-          {% elsif site.data.settings.color_scheme == "dark" %}
-          <div class="toggle-theme theme-dark">
-            <div class="toggle-moon" title="Dark mode"><i class="ion ion-ios-moon"></i></div>
-          </div>
-          {% else %}
-          <div class="toggle-theme toggle-theme-js">
-            <div class="toggle-moon" title="Enable dark mode"><i class="ion ion-ios-moon"></i></div>
-            <div class="toggle-sun" title="Enable light mode"><i class="ion ion-ios-sunny"></i></div>
-          </div>
-          {% endif %}
-        </div>
-
+        <ul class="nav__list">
+          {%- for item in site.data.settings.menu__settings.menu__items %}
+          <li class="nav__item">
+            <a href="{{ item.url | relative_url }}" class="nav__link{% if nav_url == item.url %} is-active{% endif %}"{% if nav_url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+          </li>
+          {%- endfor %}
+        </ul>
       </div>
+    </nav>
+
+    <div class="menubar__right">
+      {%- if site.data.settings.color_scheme == "auto" or site.data.settings.color_scheme == nil %}
+      <button type="button" class="toggle-theme toggle-theme-js" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="toggle-moon" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M6 1h4v1H8v1H7v2H6v6h1v1h1v1h5v-1h1v-1h1v2h-1v1h-1v1h-2v1H6v-1H4v-1H3v-1H2v-2H1V6h1V4h1V3h1V2h2z"/></svg>
+        <svg class="toggle-sun" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 0h2v2H7zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z"/></svg>
+      </button>
+      {%- endif %}
+      <time class="menubar__clock" data-clock aria-label="Current time"></time>
+      <button type="button" class="btn btn--sm icon__menu" aria-controls="main-nav" aria-expanded="false">&#8801; Menu</button>
     </div>
+
   </div>
 </header>
-<!-- end header -->
