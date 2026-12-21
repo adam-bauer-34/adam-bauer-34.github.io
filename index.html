@@ -2,9 +2,22 @@
 layout: default
 image: '/images/profile.jpg'
 ---
+{%- assign hero = site.data.settings.hero -%}
+<div class="wrap home">
+  <section class="win home-readme">
+    {% include winbar.html title="README.md" tag="div" %}
+    <div class="win__body home-readme__body">
+      <figure class="win win--mini home-portrait">
+        {% include winbar.html title="portrait.jpg" tag="div" %}
+        <div class="win__body">
+          <img class="lazy" data-src="{{ hero.hero__image | relative_url }}" alt="{{ site.data.settings.author.author__name }}">
+        </div>
+      </figure>
+      <div>{% include home/bio.html %}</div>
+    </div>
+  </section>
 
-{% include section-hero.html %}
-
-{% include section-projects.html %}
-
-{% include section-blog.html %}
+  {% include home/papers.html %}
+  {% include home/projects.html %}
+  {% include home/posts.html %}
+</div>

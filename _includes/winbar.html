@@ -1,0 +1,15 @@
+{%- comment -%}
+  Window title bar. Usage:
+  {% include winbar.html title="Latest Papers" %}
+  Optional: tag (default h2), id, cat (adds a category swatch), count.
+{%- endcomment -%}
+{%- assign wb_tag = include.tag | default: "h2" -%}
+<div class="win__bar">
+  <span class="win__close" aria-hidden="true"></span>
+  <{{ wb_tag }} class="win__title"{% if include.id %} id="{{ include.id }}"{% endif %}>
+    {%- if include.cat %}<span class="win__swatch cat-{{ include.cat }}" aria-hidden="true"></span>{% endif -%}
+    {{ include.title }}
+    {%- if include.count %} <span class="win__count">{{ include.count }}</span>{% endif -%}
+  </{{ wb_tag }}>
+  <span class="win__zoom" aria-hidden="true"></span>
+</div>

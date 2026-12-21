@@ -1,0 +1,100 @@
+// =====================================================================
+// Desktop design system: tokens
+// Earth palette, fonts and chrome colors for the whole site.
+// Light = cream desk; :root[dark] = "after hours" walnut desk.
+// GitHub Pages compiles this with Ruby Sass: avoid min()/max()/clamp(),
+// @use, and slash shorthands such as grid-column: 1 / 3.
+// =====================================================================
+
+$bp-wide: 1100px;
+$bp-nav: 900px;     // menu bar collapses into the Menu button below this
+$bp-tablet: 860px;
+$bp-mobile: 560px;
+
+:root {
+  // earth palette
+  --p-cream: #F4ECD8;
+  --p-paper: #FBF7EE;
+  --p-ink: #2E2A24;
+  --p-ink-2: #5E554A;
+  --p-moss: #4C7A34;
+  --p-forest: #2F5A3A;
+  --p-slate: #2F6A9E;
+  --p-sky: #8FB0C4;
+  --p-ochre: #B07A1C;
+  --p-clay: #8A4322;
+  --p-sand: #D9C7A1;
+
+  // publication categories (validated 4-slot categorical set)
+  --p-c-peer: #4C7A34;
+  --p-c-working: #2F6A9E;
+  --p-c-policy: #B07A1C;
+  --p-c-press: #8A4322;
+
+  // tag tones
+  --p-tone-moss: #4C7A34;
+  --p-tone-clay: #8A4322;
+  --p-tone-slate: #2F6A9E;
+  --p-tone-ochre: #B07A1C;
+  --p-tone-sand: #B9A57C;
+
+  // surfaces + chrome
+  --p-bg: #E4D9BF;          // the desk
+  --p-surface: #FBF7EE;     // window body
+  --p-line: var(--p-ink);   // window/control borders
+  --p-shadow: var(--p-ink); // hard drop shadows
+  --p-rule: rgba(46, 42, 36, .16);
+  --p-dither: rgba(46, 42, 36, .14);
+  --p-link: var(--p-forest);
+  --p-focus: var(--p-slate);
+  --p-highlight: rgba(176, 122, 28, .28);
+
+  // desktop icons
+  --p-icon-a: #C9D9B3;  // moss folder
+  --p-icon-b: #BFD3E4;  // slate folder
+  --p-icon-c: #EBD3A0;  // ochre folder
+  --p-icon-doc: #FFFFFF;
+
+  --syntax-highlighting-background: #F1E9D6;
+
+  // type
+  --p-font-title: 'Pixelify Sans', 'IBM Plex Sans', sans-serif;
+  --p-font-num: 'DotGothic16', 'IBM Plex Mono', monospace;
+  --p-font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --p-font-ui: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --p-font-mono: 'IBM Plex Mono', Menlo, monospace;
+}
+
+:root[dark] {
+  --p-bg: #1A1612;
+  --p-surface: #2A241E;
+  --p-paper: #211C17;
+  --p-cream: #3A3229;
+  --p-ink: #EFE6D2;
+  --p-ink-2: #C2B59E;
+  --p-line: #9C8E76;
+  --p-shadow: #000000;
+  --p-rule: rgba(239, 230, 210, .14);
+  --p-dither: rgba(239, 230, 210, .07);
+  --p-link: #A7CC88;
+  --p-focus: #7FB0E0;
+  --p-highlight: rgba(196, 149, 42, .38);
+
+  --p-c-peer: #6F9E52;
+  --p-c-working: #5C92D6;
+  --p-c-policy: #C4952A;
+  --p-c-press: #B4573C;
+  --p-tone-moss: #6F9E52;
+  --p-tone-clay: #B4573C;
+  --p-tone-slate: #5C92D6;
+  --p-tone-ochre: #C4952A;
+  --p-tone-sand: #A8987A;
+  --p-ochre: #C4952A;
+
+  --p-icon-a: #4F6B3E;
+  --p-icon-b: #3F5E7A;
+  --p-icon-c: #7A6230;
+  --p-icon-doc: #3A3229;
+
+  --syntax-highlighting-background: #211C17;
+}

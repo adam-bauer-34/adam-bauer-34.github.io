@@ -1,0 +1,80 @@
+// =====================================================================
+// Footer: "About the Author" window + status bar
+// =====================================================================
+
+.site-footer { padding: 20px 0 32px; }
+
+.footer-win { margin-bottom: 18px; }
+.footer-win__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 24px 48px;
+}
+.footer-author {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.footer-author__avatar { flex: none; width: 104px; }
+.footer-author__name {
+  font-family: var(--p-font-title);
+  font-weight: 600;
+  font-size: 21px;
+}
+.footer-author__bio {
+  margin-top: 6px;
+  font-size: 15.5px;
+  color: var(--p-ink-2);
+}
+.footer-author .btn-row { margin-top: 14px; }
+
+.footer-nav__title {
+  margin-bottom: 8px;
+  font-family: var(--p-font-num);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--p-ink-2);
+}
+.footer-nav__list {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    font-family: var(--p-font-ui);
+    font-size: 14.5px;
+    color: var(--p-ink);
+    text-decoration: none;
+  }
+  a::before { content: "\25B8\00a0"; color: var(--p-ink-2); }
+  a:hover { text-decoration: underline; text-underline-offset: 2px; }
+}
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 8px 7px 12px;
+  font-family: var(--p-font-ui);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--p-ink-2);
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  box-shadow: 3px 3px 0 var(--p-shadow);
+
+  a { color: var(--p-ink-2); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: var(--p-ink); }
+}
+.statusbar .top { flex: none; }
+
+@media only screen and (max-width: $bp-tablet) {
+  .footer-win__body { grid-template-columns: minmax(0, 1fr); }
+}
+@media only screen and (max-width: $bp-mobile) {
+  .footer-author { flex-direction: column; }
+  .statusbar { align-items: flex-start; }
+}

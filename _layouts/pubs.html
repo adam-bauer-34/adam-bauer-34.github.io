@@ -1,0 +1,81 @@
+---
+layout: default
+# Section order on the page.
+categories:
+  - {id: working, label: "Working Papers", short: "Working papers", anchor: working-papers}
+  - {id: peer, label: "Peer-Reviewed Research", short: "Peer-reviewed", anchor: peer-reviewed}
+  - {id: policy, label: "Policy Writing", short: "Policy writing", anchor: policy-writing}
+  - {id: press, label: "Popular Press", short: "Popular press", anchor: popular-press}
+# Bottom-to-top order of the per-year bar strip (keeps validated color neighbours together).
+stack_order: [peer, working, policy, press]
+---
+{%- assign pubs = site.data.publications -%}
+{%- assign me = "Bauer, A. M." -%}
+{%- assign current_year = site.time | date: "%Y" -%}
+
+{%- comment -%} ---- Shared stats (also recomputed live by js/pubs.js) ---- {%- endcomment -%}
+{%- assign all_authors = "" | split: "" -%}
+{%- for p in pubs -%}{%- assign all_authors = all_authors | concat: p.authors -%}{%- endfor -%}
+{%- assign coauthors = all_authors | uniq | where_exp: "a", "a != me" -%}
+{%- assign lead_pubs = pubs | where_exp: "p", "p.authors.first == me" -%}
+{%- assign by_date = pubs | sort: "date" -%}
+{%- assign first_year = by_date.first.date | date: "%Y" -%}
+{%- assign last_year = by_date.last.date | date: "%Y" -%}
+{%- assign by_year = pubs | group_by_exp: "p", "p.date | date: '%Y'" -%}
+
+<div class="pubs" id="pubs" data-me="{{ me }}" data-current-year="{{ current_year }}">
+  <script>document.getElementById('pubs').classList.add('has-js');</script>
+
+  <div class="wrap pubs__wrap">
+
+    <header class="page-note pubs__head">
+      <h1 class="page-title">{{ page.title | escape }}</h1>
+      <div class="page-lede pubs__intro">{{ content }}</div>
+    </header>
+
+    {% include pubs/stats.html %}
+
+    {% include pubs/toolbar.html %}
+
+    <div class="pubs-empty" id="pubs-empty" hidden>
+      <div class="pubs-dialog" role="alertdialog" aria-labelledby="pubs-empty-msg">
+        <span class="pubs-dialog__icon" aria-hidden="true">!</span>
+        <p class="pubs-dialog__msg" id="pubs-empty-msg">No publications match your search.</p>
+        <button type="button" class="pub-btn pub-btn--default" id="pubs-empty-ok">OK</button>
+      </div>
+    </div>
+
+    {%- for c in layout.categories -%}
+      {%- assign cat_pubs = pubs | where: "category", c.id | sort: "date" | reverse -%}
+      {%- if cat_pubs.size > 0 -%}
+      {%- assign groups = cat_pubs | group_by_exp: "p", "p.date | date: '%Y'" -%}
+      <section class="win pubs-section cat-{{ c.id }}" id="{{ c.anchor }}" data-cat="{{ c.id }}" aria-labelledby="{{ c.anchor }}-title">
+        <div class="win__bar">
+          <span class="win__close" aria-hidden="true"></span>
+          <h2 class="win__title" id="{{ c.anchor }}-title">
+            <span class="win__swatch" aria-hidden="true"></span>{{ c.label }}
+            <span class="win__count" data-section-count>{{ cat_pubs.size }}</span>
+          </h2>
+          <span class="win__zoom" aria-hidden="true"></span>
+        </div>
+        <div class="win__body">
+          {%- for g in groups %}
+          <div class="pubs-year" data-year="{{ g.name }}">
+            <h3 class="pubs-year__label"><span>{{ g.name }}</span></h3>
+            <ol class="pubs-list">
+              {%- for p in g.items -%}
+                {% include pubs/entry.html p=p me=me %}
+              {%- endfor -%}
+            </ol>
+          </div>
+          {%- endfor %}
+        </div>
+      </section>
+      {%- endif -%}
+    {%- endfor %}
+
+  </div>
+
+</div>
+
+<script src="{{ '/js/pubs.js' | relative_url }}" defer></script>

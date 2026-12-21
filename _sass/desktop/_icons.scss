@@ -1,0 +1,12 @@
+// =====================================================================
+// Pixel icons (_includes/px-icon.html), used by the icon dock nav
+// =====================================================================
+
+.px-icon { display: block; flex: none; overflow: visible; }
+.px-icon .ico-line { fill: none; stroke: var(--p-line); stroke-width: 1; }
+.px-icon .ico-fill { stroke: var(--p-line); stroke-width: 1; }
+.px-icon--a .ico-fill { fill: var(--p-icon-a); }
+.px-icon--b .ico-fill { fill: var(--p-icon-b); }
+.px-icon--c .ico-fill { fill: var(--p-icon-c); }
+.px-icon--doc .ico-fill { fill: var(--p-icon-doc); }
+.px-icon__band { fill: var(--p-clay); stroke: none; }

@@ -1,0 +1,167 @@
+// =====================================================================
+// Windows, notes, panels and frames
+// =====================================================================
+
+.win {
+  position: relative;
+  margin-bottom: 28px;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  box-shadow: 3px 3px 0 var(--p-shadow);
+}
+
+.win__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--p-line);
+  background-color: var(--p-surface);
+  background-image: repeating-linear-gradient(to bottom, var(--p-line) 0, var(--p-line) 1px, transparent 1px, transparent 3px);
+  background-origin: content-box;
+  background-clip: content-box;
+}
+.win__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 70px);
+  margin: 0;
+  padding: 0 10px;
+  overflow: hidden;
+  font-family: var(--p-font-title);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--p-ink);
+  background: var(--p-surface);
+}
+.win__swatch {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  background: var(--cat);
+}
+.win__count {
+  font-family: var(--p-font-num);
+  font-size: 13px;
+  color: var(--p-ink-2);
+}
+.win__close,
+.win__zoom {
+  position: absolute;
+  top: 50%;
+  display: block;
+  width: 13px;
+  height: 13px;
+  margin-top: -7px;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  box-shadow: 0 0 0 2px var(--p-surface);
+}
+.win__close { left: 12px; }
+.win__zoom { right: 12px; }
+.win__zoom::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--p-line);
+  border-bottom: 1px solid var(--p-line);
+}
+
+.win__body { padding: 22px 26px 24px; }
+.win__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0 26px 22px;
+}
+
+// Document windows (posts, pages, projects)
+.win--doc .win__body { padding: 34px 48px 44px; }
+
+@media only screen and (max-width: $bp-mobile) {
+  .win__body { padding: 16px 16px 18px; }
+  .win__foot { padding: 0 16px 16px; }
+  .win--doc .win__body { padding: 22px 18px 28px; }
+}
+
+// A "note" pinned to the desk: page heads on listing pages
+.page-note {
+  margin-bottom: 28px;
+  padding: 18px 22px 20px;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  box-shadow: 3px 3px 0 var(--p-shadow);
+}
+.page-title {
+  font-family: var(--p-font-title);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: .01em;
+}
+.page-lede {
+  max-width: 70ch;
+  margin-top: 10px;
+  font-size: 15.5px;
+  color: var(--p-ink-2);
+
+  a { text-decoration: underline; text-underline-offset: 2px; }
+}
+@media only screen and (max-width: $bp-mobile) {
+  .page-title { font-size: 32px; }
+}
+
+// Panels: bordered boxes inside windows (cards, asides)
+.panel {
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  box-shadow: 2px 2px 0 var(--p-shadow);
+}
+
+// Framed image ("print" on the desk)
+.frame {
+  display: block;
+  margin: 0;
+  padding: 6px;
+  background: var(--p-paper);
+  border: 1px solid var(--p-line);
+  box-shadow: 3px 3px 0 var(--p-shadow);
+
+  img { display: block; width: 100%; height: auto; }
+}
+.frame__caption {
+  margin-top: 6px;
+  font-family: var(--p-font-num);
+  font-size: 12px;
+  text-align: center;
+  color: var(--p-ink-2);
+}
+
+// Section heading with a dotted rule (years, list headings)
+.rule-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-family: var(--p-font-num);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--p-ink);
+
+  &::after {
+    content: "";
+    flex: 1 1 auto;
+    border-top: 1px dotted var(--p-ink-2);
+  }
+}

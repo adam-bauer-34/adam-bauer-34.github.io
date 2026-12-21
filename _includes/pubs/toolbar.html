@@ -1,0 +1,42 @@
+{%- comment -%}
+  Search + tag filters. Hidden until js/pubs.js runs (no JS means the full
+  list still renders, just without filtering).
+{%- endcomment -%}
+<section class="win pubs-toolbar" role="search" aria-labelledby="pubs-find-title" data-js-only hidden>
+  <div class="win__bar">
+    <span class="win__close" aria-hidden="true"></span>
+    <h2 class="win__title" id="pubs-find-title">Find</h2>
+    <span class="win__zoom" aria-hidden="true"></span>
+  </div>
+  <div class="win__body">
+    <div class="pubs-search">
+      <label for="pubs-q" class="sr-only">Search publications</label>
+      <span class="pubs-search__field">
+        <svg class="pubs-search__icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 10l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+        <input id="pubs-q" type="search" placeholder="Find title, coauthor, journal, year…" autocomplete="off" spellcheck="false">
+        <kbd class="pubs-search__kbd" aria-hidden="true">/</kbd>
+      </span>
+      <button type="button" class="pub-btn" id="pubs-clear">Clear</button>
+    </div>
+
+    <div class="pubs-filters" role="group" aria-label="Filter by tag">
+      <button type="button" class="tag tag--lead" data-lead-toggle aria-pressed="false">
+        <span class="tag__star" aria-hidden="true">★</span>Lead author <span class="tag__n">{{ lead_pubs.size }}</span>
+      </button>
+      {%- for pair in site.data.pub_tags %}
+      {%- assign tid = pair[0] %}
+      {%- assign n = pubs | where_exp: "p", "p.tags contains tid" | size %}
+      {%- if n > 0 %}
+      <button type="button" class="tag tone-{{ pair[1].tone }}" data-tag="{{ tid }}" aria-pressed="false">
+        <span class="tag__dot" aria-hidden="true"></span>{{ pair[1].label }} <span class="tag__n">{{ n }}</span>
+      </button>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+
+    <p class="pubs-count" aria-live="polite">
+      Showing <b id="pubs-shown">{{ pubs.size }}</b> of {{ pubs.size }}
+      <span class="pubs-count__hint">· tags match <em>any</em> selected</span>
+    </p>
+  </div>
+</section>

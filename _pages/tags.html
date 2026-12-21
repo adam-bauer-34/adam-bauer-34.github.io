@@ -3,50 +3,49 @@ layout: default
 title: Tags
 permalink: /tags/
 ---
-{% capture site_tags %}{% for tag in site.tags %}{{ tag | first }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
-{% assign tag_words = site_tags | split:',' | sort %}
+{%- capture site_tags %}{% for tag in site.tags %}{{ tag | first }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture -%}
+{%- assign tag_words = site_tags | split: ',' | sort -%}
+<div class="wrap">
+  <header class="page-note">
+    <h1 class="page-title">Tags</h1>
+    <p class="page-lede">Every blog post, filed by topic.</p>
+    <ul class="chips tag-index" style="margin-top:14px">
+      {%- for word in tag_words %}
+      <li><a class="chip chip--hash" href="?tag={{ word | downcase | url_encode }}">{{ word }} <span aria-hidden="true">({{ site.tags[word].size }})</span></a></li>
+      {%- endfor %}
+    </ul>
+  </header>
 
-<!-- begin tags -->
-<section class="tags">
-
-  {% for item in (0..site.tags.size) %}{% unless forloop.last %}
-  {% capture this_word %}{{ tag_words[item] | strip_newlines }}{% endcapture %}
-
-    <div class="tags__inner is-hidden" id="{{ this_word | cgi_escape }}">
-    
-      <div class="container">
-        <div class="row">
-          <div class="col col-12">
-            <div class="tag__info">
-              <h2 class="tag__name">{{ this_word }}</h2>
-              <div class="tag__counter">{{ site.tags[this_word].size }} {% if site.tags[page.tag].size < 2 %}Post{% else %}Posts{% endif %}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="container animate">
-        <div class="row">
-          {% for post in site.tags[this_word] %}
-            {% if post.title != null %}
-              {% include article.html %}
-            {% endif %}
-          {% endfor %}
-        </div>
-      </div>
-
+  {%- for word in tag_words %}
+  <section class="win tags__inner" id="{{ word | cgi_escape }}" hidden>
+    {%- capture tag_title %}tags/{{ word }}/{% endcapture %}
+    {%- capture tag_count %}{{ site.tags[word].size }} {% if site.tags[word].size == 1 %}post{% else %}posts{% endif %}{% endcapture %}
+    {% include winbar.html title=tag_title count=tag_count %}
+    <div class="win__body">
+      <ul class="card-grid">
+        {%- for post in site.tags[word] %}
+          {%- if post.title != null %}
+            {% include article.html %}
+          {%- endif %}
+        {%- endfor %}
+      </ul>
     </div>
-
-    {% endunless %}
-  {% endfor %}
-
-</section>
-<!-- end tags -->
+  </section>
+  {%- endfor %}
+</div>
 
 <script>
-  var tag_name = window.location.search.replace("?tag=", "#");
-  if (tag_name) {
-      var el = document.querySelector(tag_name);
-      el.classList.remove("is-hidden");
+  (function () {
+    var tag = new URLSearchParams(window.location.search).get("tag");
+    if (!tag) return;
+    var el = document.getElementById(encodeURIComponent(tag).replace(/%20/g, "+"));
+    if (!el) {
+      // ids are cgi-escaped; fall back to a case-insensitive scan
+      var all = document.querySelectorAll(".tags__inner");
+      for (var i = 0; i < all.length; i++) {
+        if (decodeURIComponent(all[i].id.replace(/\+/g, " ")).toLowerCase() === tag.toLowerCase()) { el = all[i]; break; }
+      }
     }
+    if (el) el.hidden = false;
+  })();
 </script>

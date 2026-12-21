@@ -1,0 +1,268 @@
+# ---------------------------------------------------------------------------
+# Publications: the single source of truth for /pubs/
+#
+# Field guide
+#   id            short unique slug
+#   title         paper title
+#   authors       "Last, Initials" for every author, in byline order. Keep each
+#                 person's string identical across papers: the coauthor count
+#                 de-duplicates on it. Adam is always "Bauer, A. M.".
+#   advisees      authors (same strings) who get the superscript x
+#   category      working | peer | policy | press
+#   date          YYYY-MM-DD; sorts entries and picks the year subsection
+#   status        working papers only, shown before the venue ("Submitted to")
+#   badge         short label shown as a badge ("R&R", "Submitted")
+#   venue         journal / outlet
+#   cite          volume(issue), pages or article number
+#   doi           bare DOI (no https://doi.org/)
+#   links         buttons: [{label, url}]
+#   project       filename stem of the matching _projects/ page
+#   blog          filename stem of the matching _posts/ entry
+#   tags          ids from _data/pub_tags.yml
+#   past_versions [{label, url, date}]; leave url "" until you have a link
+#   press         [{outlet, url}] coverage of the paper
+# ---------------------------------------------------------------------------
+
+# =========================== WORKING PAPERS ================================
+
+- id: gev-heat-waves
+  title: "Changes in Global and Regional Extreme Temperatures Over Land: An Extreme Value Theory Perspective"
+  authors: ["Bauer, A. M.", "Sapkota, V.", "Baxter, I.", "Shaw, T. A.", "Cael, B. B."]
+  category: working
+  date: 2026-05-01
+  status: "Submitted to"
+  badge: "Submitted"
+  venue: "Geophysical Research Letters"
+  doi: ""
+  links:
+    - {label: "PDF", url: "/files/papers/gev-heat-waves/BS2C_Manuscript.pdf"}
+  project: 2025-09-01-gev-heat-waves
+  tags: [climate-science, extremes, statistics]
+
+- id: ecs-learning
+  title: "Learning Climate Sensitivity from Future Observations, Fast and Slow"
+  authors: ["Bauer, A. M.", "Proistosescu, C.", "Droegemeier, K. K."]
+  category: working
+  date: 2025-07-01 # TODO confirm month of latest version
+  status: "R&R at"
+  badge: "R&R"
+  venue: "Journal of Climate"
+  cite: "arXiv:2507.15767"
+  doi: "10.48550/arXiv.2507.15767"
+  links:
+    - {label: "arXiv", url: "https://arxiv.org/abs/2507.15767"}
+  project: 2024-03-01-4dvar
+  tags: [climate-science, uncertainty, statistics]
+  past_versions:
+    - {label: "arXiv:2507.15767v1", url: "https://arxiv.org/abs/2507.15767v1", date: 2025}
+
+# ======================== PEER-REVIEWED RESEARCH ===========================
+
+- id: sai-inequality
+  title: "Inferring Stratospheric Aerosol Injection Climate Response Inequality"
+  authors: ["Bauer, A. M.", "Cael, B. B.", "Keith, D. W."]
+  category: peer
+  date: 2026-12-21 # accepted
+  badge: "Accepted"
+  venue: "Environmental Research Letters"
+  cite: "in press"
+  doi: "" # add once published
+  links:
+    - {label: "PDF", url: "/files/papers/sai-learning/BCK_InferringSAIInequality_Submitted.pdf"}
+  project: 2025-08-1-sai-learning
+  tags: [geoengineering, climate-science, uncertainty]
+
+- id: soil-moisture-extremes
+  title: "An Analytical Model for the Influence of Soil Moisture on Temperature Extremes in the Midlatitudes"
+  authors: ["Bauer, A. M.", "Vargas Zeppetello, L. R.", "Proistosescu, C."]
+  category: peer
+  date: 2025-12-15
+  venue: "Journal of Climate"
+  cite: "38(24), 7395–7413"
+  doi: "10.1175/JCLI-D-24-0624.1"
+  project: 2022-12-19-heat-waves
+  tags: [climate-science, extremes, statistics]
+  past_versions:
+    - {label: "EarthArXiv preprint", url: "https://eartharxiv.org/repository/view/5009/"}
+
+- id: political-constraints
+  title: "Optimal Allocation of Abatement Effort Under Political Constraints: The Economic Cost of Delaying Sectoral and Economy-Wide Climate Policies"
+  authors: ["Bauer, A. M.", "Hallegatte, S.", "McIsaac, F."]
+  category: peer
+  date: 2025-12-01
+  venue: "Environmental and Resource Economics"
+  cite: "88(12), 3431–3471"
+  doi: "10.1007/s10640-025-01029-2"
+  links:
+    - {label: "Accepted PDF", url: "/files/papers/pe/BHM-Pol-Econ-FINAL.pdf"}
+  project: 2024-04-01-political-econ
+  tags: [climate-econ, climate-policy, optimization]
+  past_versions:
+    - {label: "World Bank Policy Research Working Paper No. 10971", url: "https://openknowledge.worldbank.org/handle/10986/42432"}
+
+- id: decarb-uncertain-climate
+  title: "Decarbonization Investment Strategies in an Uncertain Climate"
+  authors: ["Bauer, A. M.", "McIsaac, F.", "Hallegatte, S."]
+  category: peer
+  date: 2025-05-01
+  venue: "Earth's Future"
+  cite: "13(5), e2024EF005851"
+  doi: "10.1029/2024EF005851"
+  links:
+    - {label: "Accepted PDF", url: "/files/papers/decarb-uncertain-climate/BMH-EarthsFuture-Accepted.pdf"}
+  project: 2023-08-01-investment-with-uncertainty
+  tags: [climate-econ, uncertainty, optimization]
+  past_versions:
+    - {label: "World Bank Policy Research Working Paper No. 10743", url: "https://openknowledge.worldbank.org/handle/10986/41323"}
+
+- id: hot-models
+  title: "To What Extent Does Discounting 'Hot' Climate Models Improve the Predictive Skill of Climate Model Ensembles?"
+  authors: ["McDonnell, A.", "Bauer, A. M.", "Proistosescu, C."]
+  advisees: ["McDonnell, A."]
+  category: peer
+  date: 2024-10-01
+  venue: "Earth's Future"
+  cite: "12(10), e2024EF004844"
+  doi: "10.1029/2024EF004844"
+  links:
+    - {label: "Accepted PDF", url: "/files/papers/model-weighting/MBP-ToWhatExtent-EarthsFuture-Final.pdf"}
+  project: 2022-12-21-improving-forecasts
+  tags: [climate-science, statistics, uncertainty, student-led, commentary]
+
+- id: co2-risky-asset
+  title: "Carbon Dioxide as a Risky Asset"
+  authors: ["Bauer, A. M.", "Proistosescu, C.", "Wagner, G."]
+  category: peer
+  date: 2024-05-01
+  venue: "Climatic Change"
+  cite: "177(5), 72"
+  doi: "10.1007/s10584-024-03724-3"
+  links:
+    - {label: "Accepted PDF", url: "/files/papers/cap6/BPW_CarbonDioxideRiskyAsset_ClimChange_FINAL.pdf"}
+  project: 2022-12-20-cap6
+  blog: 2023-12-14-cap6-highlight
+  tags: [climate-econ, finance-risk, uncertainty]
+  past_versions:
+    - {label: "CESifo Working Paper No. 10278", url: "https://www.ifo.de/en/cesifo/publications/2023/working-paper/carbon-dioxide-risky-asset"}
+    - {label: "Columbia CEEP Working Paper No. 23", url: "https://ceep.columbia.edu/sites/ceep.columbia.edu/files/content/papers/n23.pdf"}
+  press:
+    - {outlet: "Yale Climate Connections", url: "https://yaleclimateconnections.org/2023/04/drastic-climate-action-is-the-best-course-for-economic-growth-new-study-finds/"}
+    - {outlet: "Jerusalem Post", url: "https://www.jpost.com/environment-and-climate-change/article-739316"}
+    - {outlet: "UIUC Physics Research Highlight", url: "https://physics.illinois.edu/research/highlights/climatemodelling"}
+    - {outlet: "Semafor Net Zero Newsletter", url: "https://www.semafor.com/newsletter/05/08/2024/semafor-net-zero-a-tipping-point-for-power?utm_source=nowshare&utm_medium=climate&utm_campaign=flagshipnumbered4#e"}
+    - {outlet: "Green Central Banking", url: "https://greencentralbanking.com/2024/05/23/using-financial-logic-to-price-carbon-emissions/"}
+    - {outlet: "Cited in The New York Times", url: "https://www.nytimes.com/2024/06/20/business/economy/financial-industry-climate.html?unlocked_article_code=1.1U0.yMjT.ca0e93qLXO-B&smid=url-share"}
+
+- id: plck-merger
+  title: "Possible Ongoing Merger Discovered by Photometry and Spectroscopy in the Field of the Galaxy Cluster PLCK G165.7+67.0"
+  authors: ["Pascale, M.", "Frye, B. L.", "Dai, L.", "Foo, N.", "Qin, Y.", "Leimbach, R.", "Bauer, A. M.", "Merlin, E.", "Coe, D.", "Diego, J.", "Yan, H.", "Zitrin, A.", "Cohen, S. H.", "Conselice, C. J.", "Dole, H.", "Harrington, K.", "Jansen, R. A.", "Kamieneski, P.", "Windhorst, R. A.", "Yun, M. S."]
+  category: peer
+  date: 2022-06-01
+  venue: "The Astrophysical Journal"
+  cite: "932(2), 85"
+  doi: "10.3847/1538-4357/ac6ce9"
+  project: 2019-01-21-massive-galaxy-cluster
+  tags: [astrophysics]
+
+- id: spherical-accretion
+  title: "Spherical Accretion in Alternative Theories of Gravity"
+  authors: ["Bauer, A. M.", "Cárdenas-Avendaño, A.", "Gammie, C. F.", "Yunes, N."]
+  category: peer
+  date: 2022-02-01
+  venue: "The Astrophysical Journal"
+  cite: "925(2), 119"
+  doi: "10.3847/1538-4357/ac3a03"
+  project: 2022-01-31-spherical-accretion-mtog
+  tags: [astrophysics, applied-math]
+
+- id: transonic-stellar-wind
+  title: "Existence of Transonic Solutions in the Stellar Wind Problem with Viscosity and Heat Conduction"
+  authors: ["Bauer, A. M.", "Carter, P."]
+  category: peer
+  date: 2021-01-01
+  venue: "SIAM Journal on Applied Dynamical Systems"
+  cite: "20(1), 262–298"
+  doi: "10.1137/20M1314240"
+  project: 2021-02-18-solar-wind
+  tags: [applied-math, astrophysics]
+
+- id: plck-lensing-cluster
+  title: "PLCK G165.7+67.0: Analysis of a Massive Lensing Cluster in a Hubble Space Telescope Census of Submillimeter Giant Arcs Selected Using Planck/Herschel"
+  authors: ["Frye, B. L.", "Pascale, M.", "Qin, Y.", "Zitrin, A.", "Diego, J.", "Walth, G.", "Yan, H.", "Conselice, C. J.", "Alpaslan, M.", "Bauer, A. M.", "Busoni, L.", "Coe, D.", "Cohen, S. H.", "Dole, H.", "Donahue, M.", "Georgiev, I.", "Jansen, R. A.", "Limousin, M.", "Livermore, R.", "Norman, D.", "Rabien, S.", "Windhorst, R. A."]
+  category: peer
+  date: 2019-01-20
+  venue: "The Astrophysical Journal"
+  cite: "871(1), 51"
+  doi: "10.3847/1538-4357/aaeff7"
+  project: 2019-01-21-massive-galaxy-cluster
+  tags: [astrophysics]
+
+# ============================ POLICY WRITING ===============================
+
+- id: eaxes-brief
+  title: "When the Best is the Enemy of the Good: Minimizing the Impact of Political Constraints on Climate Policy Costs"
+  authors: ["Bauer, A. M.", "Hallegatte, S.", "McIsaac, F."]
+  category: policy
+  date: 2025-06-01 # TODO confirm month
+  venue: "E-Axes Forum Policy Brief"
+  links:
+    - {label: "PDF", url: "/files/reports/eaxes/BHM_PB_25.pdf"}
+  project: 2024-04-01-political-econ
+  tags: [climate-policy, climate-econ]
+
+- id: fed-climate-risk-comment
+  title: "Comments on “Principles for Climate-Related Financial Risk Management for Large Financial Institutions”"
+  authors: ["Bauer, A. M.", "Lafferty, D. C.", "Schwarzwald, K.", "Proistosescu, C.", "Wagner, G."]
+  category: policy
+  date: 2023-02-03
+  venue: "The Federal Reserve"
+  cite: "Docket No. OP-1793"
+  links:
+    - {label: "PDF", url: "/files/reports/fed/BLSPW_FedClimateRiskComment.pdf"}
+  blog: 2023-02-03-fed-comments-climate-risk
+  tags: [finance-risk, climate-policy]
+
+# ============================ POPULAR PRESS ================================
+
+- id: ps-ai-green-transition
+  title: "The AI Revolution Mirrors the Green Transition"
+  authors: ["Bauer, A. M.", "Wagner, G."]
+  category: press
+  date: 2026-06-10
+  venue: "Project Syndicate"
+  links:
+    - {label: "Read", url: "https://www.project-syndicate.org/commentary/ai-and-clean-energy-transition-similar-economics-and-policy-implications-by-adam-michael-bauer-and-gernot-wagner-2026-06"}
+  blog: 2026-06-10-ai-green-transition
+  tags: [ai, climate-econ, climate-policy, commentary]
+
+- id: gcb-financial-logic
+  title: "Using financial logic to price carbon emissions"
+  authors: ["Bauer, A. M.", "Wagner, G."]
+  category: press
+  date: 2024-05-23
+  venue: "Green Central Banking"
+  links:
+    - {label: "Read", url: "https://greencentralbanking.com/2024/05/23/using-financial-logic-to-price-carbon-emissions/"}
+  blog: 2024-05-23-financial-logic-scc
+  tags: [finance-risk, climate-econ, commentary]
+
+- id: uiuc-highlight
+  title: "Merging Physics and Economics for Climate Policy"
+  authors: ["Bauer, A. M."]
+  category: press
+  date: 2023-12-14 # TODO confirm (date of the blog repost)
+  venue: "University of Illinois Department of Physics Research Highlight"
+  links:
+    - {label: "Read", url: "https://physics.illinois.edu/research/highlights/climatemodelling"}
+  blog: 2023-12-14-cap6-highlight
+  tags: [climate-econ, climate-science, commentary]
+
+- id: theli-writeup
+  title: "THELI Reduction Software: A write up for inexperienced data reducers"
+  authors: ["Bauer, A. M.", "Frye, B. L."]
+  category: press
+  date: 2019-11-01 # TODO confirm month
+  venue: "Cloudy Nights"
+  links:
+    - {label: "Read", url: "https://www.cloudynights.com/topic/679713-write-up-for-inexperienced-theli-users/"}
+  tags: [astrophysics, commentary]
