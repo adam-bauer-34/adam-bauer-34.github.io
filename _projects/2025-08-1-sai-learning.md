@@ -15,8 +15,10 @@ We then test this intuition with a Bayesian data assimilation model. Surprisingl
 # Abstract
 Cooling the climate with stratospheric aerosol injection (SAI) would imperfectly substitute for lowering global temperatures by reducing atmospheric carbon dioxide (CO<sub>2</sub>): some regions will cool more or less in an SAI and CO<sub>2</sub>-forced climate than in a CO<sub>2</sub>-only forced climate. This heterogeneity in the regional response to SAI is not well-constrained, but could be better constrained during an SAI deployment using observations of the climate response to SAI. Here, we formulate a hierarchy of models to understand the rate at which uncertainty in the inequality of the regional response to SAI &mdash; summarized by the SAI &ldquo;angle parameter&rdquo; &mdash; would decline during an SAI deployment. We identify three factors that influence learning about the angle parameter: (1) the SAI forcing magnitude, (2) the CO<sub>2</sub> forcing magnitude, and (3) the temporal covariance between the two forcings. We find that higher SAI signal accelerates learning, while higher CO<sub>2</sub> forcing and temporal covariance between the SAI and CO<sub>2</sub> forcings dampen learning. Numerical simulations suggest that the impact of the CO<sub>2</sub> forcing magnitude and covariance structure between SAI and CO<sub>2</sub> forcings on angle parameter uncertainty resolution is larger than the impact of the SAI forcing magnitude. This indicates that limiting CO<sub>2</sub> emissions and slowly ramping up SAI would result in the most favorable conditions for detecting inequalities in SAI benefits. We close by discussing how these results could influence coupled choices about CO<sub>2</sub> mitigation and SAI policy, as well as SAI scenario design.
 
-# Working paper and citation
-[Link to paper](/files/papers/sai-learning/BCK_InferringSAIInequality_Submitted.pdf) (submitted to *Environmental Research Letters*).
+# Paper and citation
+**A. M. Bauer**, B. B. Cael, D. W. Keith. Inferring stratospheric aerosol injection climate response inequality. _Environmental Research Letters_, 22(1), 014001, 2026. [https://doi.org/10.1088/1748-9326/aed175](https://doi.org/10.1088/1748-9326/aed175)
+
+[Submitted manuscript (PDF)](/files/papers/sai-learning/BCK_InferringSAIInequality_Submitted.pdf)
 
 # Collaborators
 [B. B. Cael](https://geosci.uchicago.edu/people/b-b-cael/) and [David Keith](https://davidkeith.earth/).

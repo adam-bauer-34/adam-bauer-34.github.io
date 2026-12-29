@@ -62,15 +62,14 @@
   title: "Inferring Stratospheric Aerosol Injection Climate Response Inequality"
   authors: ["Bauer, A. M.", "Cael, B. B.", "Keith, D. W."]
   category: peer
-  date: 2026-12-21 # accepted
-  badge: "Accepted"
+  date: 2026-12-29 # published online
   venue: "Environmental Research Letters"
-  cite: "in press"
-  doi: "" # add once published
-  links:
-    - {label: "PDF", url: "/files/papers/sai-learning/BCK_InferringSAIInequality_Submitted.pdf"}
+  cite: "22(1), 014001"
+  doi: "10.1088/1748-9326/aed175"
   project: 2025-08-1-sai-learning
   tags: [geoengineering, climate-science, uncertainty]
+  past_versions:
+    - {label: "Submitted manuscript (PDF)", url: "/files/papers/sai-learning/BCK_InferringSAIInequality_Submitted.pdf"}
 
 - id: soil-moisture-extremes
   title: "An Analytical Model for the Influence of Soil Moisture on Temperature Extremes in the Midlatitudes"
